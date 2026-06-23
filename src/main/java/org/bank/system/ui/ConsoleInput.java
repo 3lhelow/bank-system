@@ -48,10 +48,33 @@ public class ConsoleInput {
         }
     }
 
+    private String readPhoneNumber(String message) {
+        while (true) {
+            String phoneNumber = clientInput(message);
+
+            if (ValidationUtil.validatePhoneNumber(phoneNumber)) {
+                return phoneNumber;
+            }
+
+            System.out.println("Invalid phone number! Must be 11 digits starting with 0.");
+        }
+    }
+
     public Client clientRecord() {
         Client data = new Client();
 
         data.accountNumber = clientInput("Enter Account Number: ");
+        data.pinCode = readInt("Enter Pin Code: ");
+        data.name = clientInput("Enter Your Name: ");
+        data.phone = readPhoneNumber("Enter Your Phone with 11 digits: ");
+        data.accountBalance = readDouble("Enter Your Account Balance: ");
+
+        return data;
+    }
+
+    public Client clientRecordUpdate() {
+        Client data = new Client();
+
         data.pinCode = readInt("Enter Pin Code: ");
         data.name = clientInput("Enter Your Name: ");
         data.phone = clientInput("Enter Your Phone: ");

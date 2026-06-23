@@ -9,7 +9,7 @@ public final class ApplicationContext {
 
     public static final FileRepository FILE_HANDLING = new FileRepository();
 
-    public static final String PATH = "src/main/resources/clint_data.txt";
+    public static final String PATH = "client_data.txt";
 
     public static final Scanner SCANNER = new Scanner(System.in);
 

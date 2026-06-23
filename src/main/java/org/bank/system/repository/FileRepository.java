@@ -8,7 +8,7 @@ import java.util.ArrayList;
 import java.util.List;
 import java.util.stream.Stream;
 
-public class FileRepository {
+public final class FileRepository {
 
     public boolean createFile(String path) {
         File file = new File(path);

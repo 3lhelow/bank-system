@@ -28,7 +28,7 @@ public class ClientTablePrinter {
         System.out.println("-".repeat(124));
     }
 
-    public static void printContentTable() {
+    public static void printTableContent() {
         List<String> clientDataList = FILE_HANDLING.loadDataToList(PATH);
 
         int id = 1;
