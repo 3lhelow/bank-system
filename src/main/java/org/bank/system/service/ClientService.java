@@ -79,26 +79,16 @@ public class ClientService {
     }
 
     public void deleteClientById(String id) {
-        List<String> ClientList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
 
-        int clientIndexById = findClientIndexById(ClientList, id);
+        int targetIndex = getConfirmedClientIndex(clientList, id, "delete");
 
-        if (clientIndexById == -1) {
-            System.out.println("Client with account number (" + id + ") not found!");
+        if (targetIndex == -1) {
             return;
         }
 
-        Client Client = CONSOLE_INPUT.convertLineToData(ClientList.get(clientIndexById), SEPARATOR);
-        CONSOLE_INPUT.printClientRecord(Client);
-
-        if (!confirmAction("delete")) {
-            System.out.println("Delete operation cancelled.");
-            return;
-        }
-
-        ClientList.remove(clientIndexById);
-
-        FILE_HANDLING.reWriteFile(PATH, ClientList);
+        clientList.remove(targetIndex);
+        FILE_HANDLING.reWriteFile(PATH, clientList);
 
         System.out.println("Client deleted successfully.");
     }
@@ -106,27 +96,37 @@ public class ClientService {
     public void updateClientById(String id) {
         List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
 
-        int clientIndexById = findClientIndexById(loadDataToList, id);
+        int targetIndex = getConfirmedClientIndex(loadDataToList, id, "update");
 
-        if (clientIndexById == -1) {
-            System.out.println("Client with account number (" + id + ") not found!");
-            return;
-        }
-
-        Client Client = CONSOLE_INPUT.convertLineToData(loadDataToList.get(clientIndexById), SEPARATOR);
-        CONSOLE_INPUT.printClientRecord(Client);
-
-        if (!confirmAction("update")) {
-            System.out.println("update operation cancelled.");
+        if (targetIndex == -1) {
             return;
         }
 
         Client clientRecord = CONSOLE_INPUT.clientRecordUpdate();
         clientRecord.accountNumber = id;
-        loadDataToList.set(clientIndexById, CONSOLE_INPUT.collectData(clientRecord, SEPARATOR));
+        loadDataToList.set(targetIndex, CONSOLE_INPUT.collectData(clientRecord, SEPARATOR));
 
         FILE_HANDLING.reWriteFile(PATH, loadDataToList);
         System.out.println("Client updated successfully.");
+    }
+
+    private int getConfirmedClientIndex(List<String> clientList, String id, String operation) {
+        int clientIndexById = findClientIndexById(clientList, id);
+
+        if (clientIndexById == -1) {
+            System.out.println("Client with account number (" + id + ") not found!");
+            return -1;
+        }
+
+        Client Client = CONSOLE_INPUT.convertLineToData(clientList.get(clientIndexById), SEPARATOR);
+        CONSOLE_INPUT.printClientRecord(Client);
+
+        if (!confirmAction(operation)) {
+            System.out.println(operation + " operation cancelled.");
+            return -1;
+        }
+
+        return clientIndexById;
     }
 
 }
