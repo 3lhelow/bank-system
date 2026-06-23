@@ -1,0 +1,52 @@
+package org.bank.system.ui;
+
+import org.bank.system.model.Client;
+import java.util.List;
+
+import static org.bank.system.config.ApplicationContext.*;
+
+public class ClientTablePrinter {
+
+    public static void printHeader() {
+        long lines = FILE_HANDLING.fileLines(PATH);
+
+        System.out.printf("%70s%n",
+                "Client List (" + lines + ") Client(s).");
+    }
+
+    public static void printTable() {
+        System.out.println("-".repeat(124));
+
+        System.out.printf("| %-5s | %-20s | %-10s | %-35s | %-20s | %-15s |%n",
+                "Id",
+                "Account Number",
+                "Pin Code",
+                "Client Name",
+                "Phone",
+                "Balance");
+
+        System.out.println("-".repeat(124));
+    }
+
+    public static void printContentTable() {
+        List<String> clientDataList = FILE_HANDLING.loadDataToList(PATH);
+
+        int id = 1;
+
+        for (String client : clientDataList) {
+            Client clientData = CONSOLE_INPUT.convertLineToData(client, SEPARATOR);
+
+            System.out.printf("| %-5s | %-20s | %-10s | %-35s | %-20s | %-15s |%n",
+                    id++,
+                    clientData.accountNumber,
+                    clientData.pinCode,
+                    clientData.name,
+                    clientData.phone,
+                    clientData.accountBalance);
+
+        }
+
+        System.out.println("-".repeat(124));
+    }
+
+}

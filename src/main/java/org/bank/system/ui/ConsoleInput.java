@@ -3,14 +3,11 @@ package org.bank.system.ui;
 import org.bank.system.model.Client;
 import org.bank.system.util.ValidationUtil;
 
-import java.util.Scanner;
+import static org.bank.system.config.ApplicationContext.*;
 
 public class ConsoleInput {
 
-    private static final Scanner SCANNER = new Scanner(System.in);
-    static final String SEPARATOR = "#//#";
-
-    private static String clientInput(String message) {
+    private String clientInput(String message) {
         String input;
 
         do {
@@ -63,7 +60,7 @@ public class ConsoleInput {
         return data;
     }
 
-    public String collectData(Client data) {
+    public String collectData(Client data, String separator) {
         return data.accountNumber + SEPARATOR +
                 data.pinCode + SEPARATOR +
                 data.name + SEPARATOR +
