@@ -6,8 +6,9 @@ public class Application {
 
     public static void main(String[] args) {
 
-        MainMenu.printMainMenuHeader();
-        MainMenu.showMainMenu();
+        MainMenu mainMenu = new MainMenu();
+
+        mainMenu.start();
 
     }
 

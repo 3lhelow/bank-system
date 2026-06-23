@@ -32,11 +32,6 @@ public class ClientService {
         FILE_HANDLING.writeToFile(fileName, Client);
     }
 
-    public void readDataFromFile() {
-        System.out.println("\nFile Content:");
-        System.out.println(FILE_HANDLING.readFile(PATH));
-    }
-
     public Optional<Client> findClientById(String id) {
         List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
 
@@ -100,8 +95,7 @@ public class ClientService {
             return;
         }
 
-        Client clientRecord = CONSOLE_INPUT.clientRecordUpdate();
-        clientRecord.accountNumber = id;
+        Client clientRecord = CONSOLE_INPUT.clientRecordUpdate(id);
         loadDataToList.set(targetIndex, CONSOLE_INPUT.collectData(clientRecord));
 
         FILE_HANDLING.reWriteFile(PATH, loadDataToList);

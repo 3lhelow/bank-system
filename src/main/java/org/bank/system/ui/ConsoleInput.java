@@ -7,26 +7,27 @@ import static org.bank.system.config.ApplicationContext.*;
 
 public class ConsoleInput {
 
-    private String clientInput(String message) {
+    public String clientInput(String message) {
         String input;
 
         do {
             System.out.print(message);
             input = SCANNER.nextLine();
-        } while (input.isEmpty());
+        } while (input.trim().isEmpty());
 
-        return input;
+        return input.trim();
     }
 
     private int readInt(String message) {
         while (true) {
             try {
                 System.out.print(message);
-                int numberInput = Integer.parseInt(SCANNER.nextLine());
+                int numberInput = Integer.parseInt(SCANNER.nextLine().trim());
 
                 if (ValidationUtil.validateNumber(numberInput)) {
                     return numberInput;
                 }
+                System.out.println("Number is out of allowed range.");
             } catch (NumberFormatException e) {
                 System.out.println("Invalid Number");
             }
@@ -37,11 +38,12 @@ public class ConsoleInput {
         while (true) {
             try {
                 System.out.print(message);
-                double numberInput = Double.parseDouble(SCANNER.nextLine());
+                double numberInput = Double.parseDouble(SCANNER.nextLine().trim());
 
                 if (ValidationUtil.validateNumber(numberInput)) {
                     return numberInput;
                 }
+                System.out.println("Number is out of allowed range.");
             } catch (NumberFormatException e) {
                 System.out.println("Invalid Number");
             }
@@ -72,12 +74,13 @@ public class ConsoleInput {
         return data;
     }
 
-    public Client clientRecordUpdate() {
+    public Client clientRecordUpdate(String accountNumber) {
         Client data = new Client();
 
+        data.accountNumber = accountNumber;
         data.pinCode = readInt("Enter Pin Code: ");
         data.name = clientInput("Enter Your Name: ");
-        data.phone = clientInput("Enter Your Phone: ");
+        data.phone = readPhoneNumber("Enter Your Phone: ");
         data.accountBalance = readDouble("Enter Your Account Balance: ");
 
         return data;

@@ -12,6 +12,10 @@ public class ValidationUtil {
         return number.doubleValue() > 0;
     }
 
+    public static boolean validateNumber(int number, int minValue, int maxValue) {
+        return number >= minValue && number <= maxValue;
+    }
+
     public static boolean validatePhoneNumber(String phoneNumber) {
         if (phoneNumber == null) {
             return false;
