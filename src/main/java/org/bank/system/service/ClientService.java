@@ -10,8 +10,6 @@ import static org.bank.system.config.ApplicationContext.*;
 
 public class ClientService {
 
-    private final Client client = new Client();
-
     public void addClients() {
         while (true) {
             System.out.println("\nAdding New Client...\n");
@@ -26,7 +24,7 @@ public class ClientService {
 
     public void addNewClient() {
         Client Client = CONSOLE_INPUT.clientRecord();
-        addDataToFile(PATH, CONSOLE_INPUT.collectData(Client, SEPARATOR));
+        addDataToFile(PATH, CONSOLE_INPUT.collectData(Client));
     }
 
     public void addDataToFile(String fileName, String Client) {
@@ -43,7 +41,7 @@ public class ClientService {
         List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
 
         for (String client : clientList) {
-            Client Client = CONSOLE_INPUT.convertLineToData(client, SEPARATOR);
+            Client Client = CONSOLE_INPUT.convertLineToData(client);
 
             if (id.equals(Client.accountNumber)) {
                 return Optional.of(Client);
@@ -63,7 +61,7 @@ public class ClientService {
 
         for (int i = 0; i < listSize; i++) {
             String currentClient = clientList.get(i);
-            Client Client = CONSOLE_INPUT.convertLineToData(currentClient, SEPARATOR);
+            Client Client = CONSOLE_INPUT.convertLineToData(currentClient);
 
             if (Client.accountNumber.equals(accountNumber)) {
                 return i;
@@ -104,7 +102,7 @@ public class ClientService {
 
         Client clientRecord = CONSOLE_INPUT.clientRecordUpdate();
         clientRecord.accountNumber = id;
-        loadDataToList.set(targetIndex, CONSOLE_INPUT.collectData(clientRecord, SEPARATOR));
+        loadDataToList.set(targetIndex, CONSOLE_INPUT.collectData(clientRecord));
 
         FILE_HANDLING.reWriteFile(PATH, loadDataToList);
         System.out.println("Client updated successfully.");
@@ -118,7 +116,7 @@ public class ClientService {
             return -1;
         }
 
-        Client Client = CONSOLE_INPUT.convertLineToData(clientList.get(clientIndexById), SEPARATOR);
+        Client Client = CONSOLE_INPUT.convertLineToData(clientList.get(clientIndexById));
         CONSOLE_INPUT.printClientRecord(Client);
 
         if (!confirmAction(operation)) {

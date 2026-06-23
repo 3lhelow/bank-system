@@ -17,7 +17,7 @@ public class ValidationUtil {
             return false;
         }
 
-        return phoneNumber.matches("^0[0-9]{10}$");
+        return phoneNumber.trim().matches("^01[0125][0-9]{8}$");
     }
 
     public static boolean getYesNoConfirmation(String promptMessage) {

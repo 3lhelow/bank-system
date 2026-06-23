@@ -83,7 +83,7 @@ public class ConsoleInput {
         return data;
     }
 
-    public String collectData(Client data, String separator) {
+    public String collectData(Client data) {
         return data.accountNumber + SEPARATOR +
                 data.pinCode + SEPARATOR +
                 data.name + SEPARATOR +
@@ -99,8 +99,8 @@ public class ConsoleInput {
         System.out.printf("%-20s : %.2f%n", "Account Balance", data.accountBalance);
     }
 
-    public Client convertLineToData(String data, String separator) {
-        String[] splitData = data.split(separator);
+    public Client convertLineToData(String data) {
+        String[] splitData = data.split(SEPARATOR);
 
         if (splitData.length != 5) {
             throw new IllegalArgumentException("Invalid Record");

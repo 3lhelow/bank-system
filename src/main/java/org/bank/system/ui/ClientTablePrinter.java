@@ -34,7 +34,7 @@ public class ClientTablePrinter {
         int id = 1;
 
         for (String client : clientDataList) {
-            Client clientData = CONSOLE_INPUT.convertLineToData(client, SEPARATOR);
+            Client clientData = CONSOLE_INPUT.convertLineToData(client);
 
             System.out.printf("| %-5s | %-20s | %-10s | %-35s | %-20s | %-15s |%n",
                     id++,
