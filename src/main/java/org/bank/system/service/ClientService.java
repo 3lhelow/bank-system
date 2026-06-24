@@ -15,7 +15,7 @@ public class ClientService {
             System.out.println("\nAdding New Client...\n");
             addNewClient();
 
-            String message = "Client added successfully. Do you want to add another client? ";
+            String message = "Client added successfully. Do you want to add another client (y-yes)/(n-no)? ";
             if (!ValidationUtil.getYesNoConfirmation(message)) {
                 return;
             }
