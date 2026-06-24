@@ -7,14 +7,14 @@ public class Application {
 
     public static void main(String[] args) {
 
-//        MainMenu mainMenu = new MainMenu();
+        MainMenu mainMenu = new MainMenu();
+
+        mainMenu.start();
+
+//        TransactionsService transactionsService = new TransactionsService();
 //
-//        mainMenu.start();
-
-        TransactionsService transactionsService = new TransactionsService();
-
-        System.out.println(
-                transactionsService.withdraw(.43, "S4dd03"));
+//        System.out.println(
+//                transactionsService.withdraw(.43, "C400"));
 
     }
 

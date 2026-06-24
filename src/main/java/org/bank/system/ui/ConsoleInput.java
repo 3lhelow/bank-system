@@ -34,7 +34,7 @@ public class ConsoleInput {
         }
     }
 
-    private double readDouble(String message) {
+    public double readDouble(String message) {
         while (true) {
             try {
                 System.out.print(message);

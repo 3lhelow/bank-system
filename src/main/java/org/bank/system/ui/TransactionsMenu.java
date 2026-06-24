@@ -1,5 +1,6 @@
 package org.bank.system.ui;
 
+import org.bank.system.service.TransactionType;
 import org.bank.system.service.TransactionsService;
 
 import static org.bank.system.config.ApplicationContext.CONSOLE_INPUT;
@@ -30,27 +31,34 @@ public class TransactionsMenu extends BaseMenu {
         switch (choice) {
             case 1:
                 clearScreen();
-                double balance = CONSOLE_INPUT.readDouble("Enter Your Account Balance: ");
-                String accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
-                TRANSACTIONS_SERVICE.deposit(balance, accountNumber);
+                processTransaction(TransactionType.DEPOSIT);
                 break;
 
             case 2:
                 clearScreen();
-                double balance2 = CONSOLE_INPUT.readDouble("Enter Your Account Balance: ");
-                String accountNumber2 = CONSOLE_INPUT.clientInput("Enter Account Number: ");
-                TRANSACTIONS_SERVICE.withdraw(balance2, accountNumber2);
+                processTransaction(TransactionType.WITHDRAW);
                 break;
 
             case 3:
                 clearScreen();
-                TRANSACTIONS_SERVICE.totalBalances();
+                System.out.println("Total Balances: " + TRANSACTIONS_SERVICE.totalBalances());
                 break;
 
             case 4:
                 clearScreen();
                 MAIN_MENU.start();
                 break;
+        }
+    }
+
+    private void processTransaction(TransactionType type) {
+        String accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
+        double amount = CONSOLE_INPUT.readDouble("Enter Amount: ");
+
+        switch (type) {
+            case DEPOSIT -> TRANSACTIONS_SERVICE.deposit(amount, accountNumber);
+
+            case WITHDRAW -> TRANSACTIONS_SERVICE.withdraw(amount, accountNumber);
         }
     }
 

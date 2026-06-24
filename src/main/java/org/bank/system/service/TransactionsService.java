@@ -14,10 +14,10 @@ public class TransactionsService {
         this.service = new ClientService();
     }
 
-    private double processTransaction(double amount, String accountNumber, TransactionType type) {
+    private void processTransaction(double amount, String accountNumber, TransactionType type) {
         if (amount <= 0) {
             System.out.println("Amount must be greater than zero");
-            return -1;
+            return;
         }
 
         List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
@@ -25,7 +25,7 @@ public class TransactionsService {
 
         if (clientIndex == -1) {
             System.out.println("Client with account number (" + accountNumber + ") not found!");
-            return -1;
+            return;
         }
 
         String clientStr = loadDataToList.get(clientIndex);
@@ -33,7 +33,7 @@ public class TransactionsService {
 
         if (type == TransactionType.WITHDRAW && amount > client.accountBalance) {
             System.out.println("Insufficient balance");
-            return -1;
+            return;
         }
 
         client.accountBalance = calculateNewBalance(client.accountBalance, amount, type);
@@ -41,8 +41,6 @@ public class TransactionsService {
         saveClient(loadDataToList, clientIndex, client);
 
         System.out.println(getOperationName(type) + " successful. New balance: " + client.accountBalance);
-
-        return client.accountBalance;
     }
 
     private void saveClient(List<String> clientList, int clientIndex, Client client) {
@@ -59,12 +57,12 @@ public class TransactionsService {
         return type == TransactionType.DEPOSIT ? currentBalance + amount : currentBalance - amount;
     }
 
-    public double deposit(double amount, String accountNumber) {
-        return processTransaction(amount, accountNumber, TransactionType.DEPOSIT);
+    public void deposit(double amount, String accountNumber) {
+        processTransaction(amount, accountNumber, TransactionType.DEPOSIT);
     }
 
-    public double withdraw(double amount, String accountNumber) {
-        return processTransaction(amount, accountNumber, TransactionType.WITHDRAW);
+    public void withdraw(double amount, String accountNumber) {
+        processTransaction(amount, accountNumber, TransactionType.WITHDRAW);
     }
 
     public double totalBalances() {
@@ -72,8 +70,8 @@ public class TransactionsService {
         double total = 0;
 
         for (String client : dataList) {
-            Client clientDate = CONSOLE_INPUT.convertLineToData(client);
-            total += clientDate.accountBalance;
+            Client clientData = CONSOLE_INPUT.convertLineToData(client);
+            total += clientData.accountBalance;
         }
 
         return total;
