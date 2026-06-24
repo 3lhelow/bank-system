@@ -11,57 +11,62 @@ public class TransactionsService {
 
     ClientService service = new ClientService();
 
-    public double deposit(double amount, String accountNumber) {
-        List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
-        int clientIndex = service.findClientIndexById(loadDataToList, accountNumber);
+    private enum TransactionType {
+        DEPOSIT,
+        WITHDRAW
+    }
 
-        if (clientIndex == -1) {
+    private double processTransaction(double amount, String accountNumber, TransactionType type) {
+        if (amount <= 0) {
+            System.out.println("Amount must be greater than zero");
+            return -1;
+        }
+
+        Optional<Client> clientOptional = service.findClientById(accountNumber);
+
+        if (clientOptional.isEmpty()) {
             System.out.println("Client with account number (" + accountNumber + ") not found!");
             return -1;
         }
 
-        String client = loadDataToList.get(clientIndex);
-        Client clientData = CONSOLE_INPUT.convertLineToData(client);
-        clientData.accountBalance += amount;
+        Client client = clientOptional.get();
 
-        loadDataToList.set(clientIndex, CONSOLE_INPUT.collectData(clientData));
-
-        FILE_HANDLING.reWriteFile(PATH, loadDataToList);
-        System.out.println("Client updated successfully.");
-
-        return clientData.accountBalance;
-    }
-
-    public double withdraw(double amount, String accountNumber) {
-        if (!checkBalance(amount, accountNumber)) {
+        if (type == TransactionType.WITHDRAW && amount > client.accountBalance) {
             System.out.println("Insufficient balance");
             return -1;
         }
-        return deposit(-amount, accountNumber);
+
+        double newBalance = calculateNewBalance(client.accountBalance, amount, type);
+
+        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
+        int clientIndex = service.findClientIndexById(clientList, accountNumber);
+
+        client.accountBalance = newBalance;
+        String updatedData = CONSOLE_INPUT.collectData(client);
+        clientList.set(clientIndex, updatedData);
+
+        FILE_HANDLING.reWriteFile(PATH, clientList);
+
+        String operationName = (type == TransactionType.DEPOSIT) ? "Deposit" : "Withdrawal";
+        System.out.println(operationName + " successful. New balance: " + client.accountBalance);
+
+        return client.accountBalance;
     }
 
-    private Optional<Client> getSpecificClient(String accountNumber) {
-        List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
-        int clientIndex = service.findClientIndexById(loadDataToList, accountNumber);
-
-        if (clientIndex == -1) {
-            System.out.println("Client with account number (" + accountNumber + ") not found!");
-            return Optional.empty();
+    private double calculateNewBalance(double currentBalance, double amount, TransactionType type) {
+        if (type == TransactionType.DEPOSIT) {
+            return currentBalance + amount;
+        } else {
+            return currentBalance - amount;
         }
-
-        String client = loadDataToList.get(clientIndex);
-        Client convertLineToData = CONSOLE_INPUT.convertLineToData(client);
-
-        return Optional.of(convertLineToData);
     }
 
-    private boolean checkBalance(double amount, String accountNumber) {
-        var clientData = getSpecificClient(accountNumber);
-
-        return clientData
-                .filter(client -> amount <= client.accountBalance)
-                .isPresent();
+    public double deposit(double amount, String accountNumber) {
+        return processTransaction(amount, accountNumber, TransactionType.DEPOSIT);
     }
 
+    public double withdraw(double amount, String accountNumber) {
+        return processTransaction(amount, accountNumber, TransactionType.WITHDRAW);
+    }
 
 }
