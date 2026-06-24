@@ -12,7 +12,6 @@ import static org.bank.system.config.ApplicationContext.*;
 public class TransactionsMenu extends BaseMenu {
 
     private final TransactionsService TRANSACTIONS_SERVICE = new TransactionsService();
-    private final MainMenu MAIN_MENU = new MainMenu();
     private final ClientService CLIENT_SERVICE = new ClientService();
 
     private void showTransactionsMenu() {
