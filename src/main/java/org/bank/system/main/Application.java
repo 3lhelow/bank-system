@@ -13,7 +13,8 @@ public class Application {
 
         TransactionsService transactionsService = new TransactionsService();
 
-        System.out.println(transactionsService.withdraw(500, "A153"));
+        System.out.println(
+                transactionsService.withdraw(.43, "S4dd03"));
 
     }
 

@@ -3,17 +3,15 @@ package org.bank.system.service;
 import org.bank.system.model.Client;
 
 import java.util.List;
-import java.util.Optional;
 
 import static org.bank.system.config.ApplicationContext.*;
 
 public class TransactionsService {
 
-    ClientService service = new ClientService();
+    private final ClientService service;
 
-    private enum TransactionType {
-        DEPOSIT,
-        WITHDRAW
+    public TransactionsService() {
+        this.service = new ClientService();
     }
 
     private double processTransaction(double amount, String accountNumber, TransactionType type) {
@@ -22,43 +20,43 @@ public class TransactionsService {
             return -1;
         }
 
-        Optional<Client> clientOptional = service.findClientById(accountNumber);
+        List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
+        int clientIndex = service.findClientIndexById(loadDataToList, accountNumber);
 
-        if (clientOptional.isEmpty()) {
+        if (clientIndex == -1) {
             System.out.println("Client with account number (" + accountNumber + ") not found!");
             return -1;
         }
 
-        Client client = clientOptional.get();
+        String clientStr = loadDataToList.get(clientIndex);
+        Client client = CONSOLE_INPUT.convertLineToData(clientStr);
 
         if (type == TransactionType.WITHDRAW && amount > client.accountBalance) {
             System.out.println("Insufficient balance");
             return -1;
         }
 
-        double newBalance = calculateNewBalance(client.accountBalance, amount, type);
+        client.accountBalance = calculateNewBalance(client.accountBalance, amount, type);
 
-        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
-        int clientIndex = service.findClientIndexById(clientList, accountNumber);
+        saveClient(loadDataToList, clientIndex, client);
 
-        client.accountBalance = newBalance;
-        String updatedData = CONSOLE_INPUT.collectData(client);
-        clientList.set(clientIndex, updatedData);
-
-        FILE_HANDLING.reWriteFile(PATH, clientList);
-
-        String operationName = (type == TransactionType.DEPOSIT) ? "Deposit" : "Withdrawal";
-        System.out.println(operationName + " successful. New balance: " + client.accountBalance);
+        System.out.println(getOperationName(type) + " successful. New balance: " + client.accountBalance);
 
         return client.accountBalance;
     }
 
+    private void saveClient(List<String> clientList, int clientIndex, Client client) {
+        String updatedData = CONSOLE_INPUT.collectData(client);
+        clientList.set(clientIndex, updatedData);
+        FILE_HANDLING.reWriteFile(PATH, clientList);
+    }
+
+    private String getOperationName(TransactionType type) {
+        return type == TransactionType.DEPOSIT ? "Deposit" : "Withdrawal";
+    }
+
     private double calculateNewBalance(double currentBalance, double amount, TransactionType type) {
-        if (type == TransactionType.DEPOSIT) {
-            return currentBalance + amount;
-        } else {
-            return currentBalance - amount;
-        }
+        return type == TransactionType.DEPOSIT ? currentBalance + amount : currentBalance - amount;
     }
 
     public double deposit(double amount, String accountNumber) {
