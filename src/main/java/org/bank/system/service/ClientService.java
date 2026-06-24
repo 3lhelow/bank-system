@@ -23,13 +23,35 @@ public class ClientService {
     }
 
     public void addNewClient() {
-        Client Client = CONSOLE_INPUT.clientRecord();
-        addDataToFile(PATH, CONSOLE_INPUT.collectData(Client));
+        Client client = CONSOLE_INPUT.clientRecord();
+
+        List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
+
+        while (clientExist(client.accountNumber, dataList)) {
+            System.out.print("Client with " + client.accountNumber + " already exists, " +
+                    "enter anther account number: ");
+
+            client.accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
+        }
+
+        addDataToFile(PATH, CONSOLE_INPUT.collectData(client));
     }
 
     public void addDataToFile(String fileName, String Client) {
         FILE_HANDLING.createFile(fileName);
         FILE_HANDLING.writeToFile(fileName, Client);
+    }
+
+    private boolean clientExist(String accountNumber, List<String> dataList) {
+        for (String client : dataList) {
+            Client convertLineToData = CONSOLE_INPUT.convertLineToData(client);
+
+            if (convertLineToData.accountNumber.equals(accountNumber)) {
+                return true;
+            }
+        }
+
+        return false;
     }
 
     public Optional<Client> findClientById(String id) {
@@ -66,7 +88,7 @@ public class ClientService {
         return -1;
     }
 
-    public boolean confirmAction(String operation) {
+    private boolean confirmAction(String operation) {
         String message = "Are you sure you want to " + operation + " this (y/yes)-(n/no)? ";
         return ValidationUtil.getYesNoConfirmation(message);
     }
