@@ -18,46 +18,6 @@ public class Client {
         this.accountBalance = accountBalance;
     }
 
-//    public String getAccountNumber() {
-//        return accountNumber;
-//    }
-//
-//    public void setAccountNumber(String accountNumber) {
-//        this.accountNumber = accountNumber;
-//    }
-//
-//    public int getPinCode() {
-//        return pinCode;
-//    }
-//
-//    public void setPinCode(int pinCode) {
-//        this.pinCode = pinCode;
-//    }
-//
-//    public String getName() {
-//        return name;
-//    }
-//
-//    public void setName(String name) {
-//        this.name = name;
-//    }
-//
-//    public String getPhone() {
-//        return phone;
-//    }
-//
-//    public void setPhone(String phone) {
-//        this.phone = phone;
-//    }
-//
-//    public double getAccountBalance() {
-//        return accountBalance;
-//    }
-//
-//    public void setAccountBalance(double accountBalance) {
-//        this.accountBalance = accountBalance;
-//    }
-
     @Override
     public String toString() {
         return "Client{" +

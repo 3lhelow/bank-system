@@ -28,8 +28,8 @@ public class ClientService {
         List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
 
         while (clientExist(client.accountNumber, dataList)) {
-            System.out.print("Client with " + client.accountNumber + " already exists, " +
-                    "enter anther account number: ");
+            System.out.println("\nClient with " + client.accountNumber + " already exists, " +
+                    "enter anther account number...");
 
             client.accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
         }
@@ -42,7 +42,7 @@ public class ClientService {
         FILE_HANDLING.writeToFile(fileName, Client);
     }
 
-    private boolean clientExist(String accountNumber, List<String> dataList) {
+    boolean clientExist(String accountNumber, List<String> dataList) {
         for (String client : dataList) {
             Client convertLineToData = CONSOLE_INPUT.convertLineToData(client);
 
@@ -78,9 +78,9 @@ public class ClientService {
 
         for (int i = 0; i < listSize; i++) {
             String currentClient = clientList.get(i);
-            Client Client = CONSOLE_INPUT.convertLineToData(currentClient);
+            Client client = CONSOLE_INPUT.convertLineToData(currentClient);
 
-            if (Client.accountNumber.equals(accountNumber)) {
+            if (client.accountNumber.equals(accountNumber)) {
                 return i;
             }
         }
