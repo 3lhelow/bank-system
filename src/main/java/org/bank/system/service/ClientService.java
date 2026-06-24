@@ -42,7 +42,7 @@ public class ClientService {
         FILE_HANDLING.writeToFile(fileName, Client);
     }
 
-    boolean clientExist(String accountNumber, List<String> dataList) {
+    private boolean clientExist(String accountNumber, List<String> dataList) {
         for (String client : dataList) {
             Client convertLineToData = CONSOLE_INPUT.convertLineToData(client);
 

@@ -15,20 +15,25 @@ public class TransactionsService {
     }
 
     private void processTransaction(double amount, String accountNumber, TransactionType type) {
+        if (accountNumber == null || accountNumber.isBlank()) {
+            System.out.println("Account number cannot be empty");
+            return;
+        }
+
         if (amount <= 0) {
             System.out.println("Amount must be greater than zero");
             return;
         }
 
-        List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
-        int clientIndex = service.findClientIndexById(loadDataToList, accountNumber);
+        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
+        int clientIndex = service.findClientIndexById(clientList, accountNumber);
 
         if (clientIndex == -1) {
             System.out.println("Client with account number (" + accountNumber + ") not found!");
             return;
         }
 
-        String clientStr = loadDataToList.get(clientIndex);
+        String clientStr = clientList.get(clientIndex);
         Client client = CONSOLE_INPUT.convertLineToData(clientStr);
 
         if (type == TransactionType.WITHDRAW && amount > client.accountBalance) {
@@ -38,9 +43,13 @@ public class TransactionsService {
 
         client.accountBalance = calculateNewBalance(client.accountBalance, amount, type);
 
-        saveClient(loadDataToList, clientIndex, client);
+        saveClient(clientList, clientIndex, client);
 
-        System.out.println(getOperationName(type) + " successful. New balance: " + client.accountBalance);
+        System.out.printf(
+                "%s successful. New balance: %,.2f%n",
+                getOperationName(type),
+                client.accountBalance
+        );
     }
 
     private void saveClient(List<String> clientList, int clientIndex, Client client) {

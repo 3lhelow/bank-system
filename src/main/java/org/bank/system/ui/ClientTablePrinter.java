@@ -43,7 +43,6 @@ public class ClientTablePrinter {
                     clientData.name,
                     clientData.phone,
                     clientData.accountBalance);
-
         }
 
         System.out.println("-".repeat(124));

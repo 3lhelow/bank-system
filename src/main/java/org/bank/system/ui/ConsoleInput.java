@@ -106,7 +106,10 @@ public class ConsoleInput {
         String[] splitData = data.split(SEPARATOR);
 
         if (splitData.length != 5) {
-            throw new IllegalArgumentException("Invalid Record");
+            throw new IllegalArgumentException(
+                    "Invalid record. Expected 5 fields, but found " + splitData.length +
+                            ", corrupted client records " + data
+            );
         }
 
         Client clientData = new Client();

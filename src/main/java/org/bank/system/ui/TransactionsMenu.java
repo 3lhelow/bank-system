@@ -27,31 +27,34 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     public void start() {
-        showScreenHeader("Transactions Menu Screen");
-        showTransactionsMenu();
+        while (true) {
+            showScreenHeader("Transactions Menu Screen");
+            showTransactionsMenu();
 
-        int choice = readMenuChoice("What would you like to do? [1-4]: ", 1, 4);
+            int choice = readMenuChoice("What would you like to do? [1-4]: ", 1, 4);
 
-        switch (choice) {
-            case 1:
-                showScreenHeader("Deposit Screen");
-                processTransaction(TransactionType.DEPOSIT);
-                break;
+            switch (choice) {
+                case 1:
+                    showScreenHeader("Deposit Screen");
+                    processTransaction(TransactionType.DEPOSIT);
+                    break;
 
-            case 2:
-                showScreenHeader("Withdraw Screen");
-                processTransaction(TransactionType.WITHDRAW);
-                break;
+                case 2:
+                    showScreenHeader("Withdraw Screen");
+                    processTransaction(TransactionType.WITHDRAW);
+                    break;
 
-            case 3:
-                showScreenHeader("Total Balances Screen");
-                printClientsBalances();
-                break;
+                case 3:
+                    showScreenHeader("Total Balances Screen");
+                    printClientsBalances();
+                    break;
 
-            case 4:
-                clearScreen();
-                MAIN_MENU.start();
-                break;
+                case 4:
+                    return;
+            }
+
+            System.out.print("\nPress Enter to return to Transactions Menu...");
+            SCANNER.nextLine();
         }
     }
 
