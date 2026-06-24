@@ -65,17 +65,4 @@ public class TransactionsService {
         processTransaction(amount, accountNumber, TransactionType.WITHDRAW);
     }
 
-    public double totalBalances() {
-        List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
-        double total = 0;
-
-        for (String client : dataList) {
-            Client clientData = CONSOLE_INPUT.convertLineToData(client);
-            total += clientData.accountBalance;
-        }
-
-        return total;
-    }
-
-
 }

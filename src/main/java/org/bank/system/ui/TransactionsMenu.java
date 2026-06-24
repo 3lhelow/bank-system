@@ -1,14 +1,19 @@
 package org.bank.system.ui;
 
+import org.bank.system.model.Client;
+import org.bank.system.service.ClientService;
 import org.bank.system.service.TransactionType;
 import org.bank.system.service.TransactionsService;
 
-import static org.bank.system.config.ApplicationContext.CONSOLE_INPUT;
+import java.util.List;
+
+import static org.bank.system.config.ApplicationContext.*;
 
 public class TransactionsMenu extends BaseMenu {
 
     private final TransactionsService TRANSACTIONS_SERVICE = new TransactionsService();
     private final MainMenu MAIN_MENU = new MainMenu();
+    private final ClientService CLIENT_SERVICE = new ClientService();
 
     private void showTransactionsMenu() {
         String[] items = {
@@ -22,26 +27,25 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     public void start() {
-        clearScreen();
-        printMenuHeader("Transactions Menu Screen");
+        showScreenHeader("Transactions Menu Screen");
         showTransactionsMenu();
 
         int choice = readMenuChoice("What would you like to do? [1-4]: ", 1, 4);
 
         switch (choice) {
             case 1:
-                clearScreen();
+                showScreenHeader("Deposit Screen");
                 processTransaction(TransactionType.DEPOSIT);
                 break;
 
             case 2:
-                clearScreen();
+                showScreenHeader("Withdraw Screen");
                 processTransaction(TransactionType.WITHDRAW);
                 break;
 
             case 3:
-                clearScreen();
-                System.out.println("Total Balances: " + TRANSACTIONS_SERVICE.totalBalances());
+                showScreenHeader("Total Balances Screen");
+                printClientsBalances();
                 break;
 
             case 4:
@@ -51,15 +55,79 @@ public class TransactionsMenu extends BaseMenu {
         }
     }
 
+    private void showScreenHeader(String title) {
+        clearScreen();
+        printMenuHeader(title);
+    }
+
     private void processTransaction(TransactionType type) {
         String accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
-        double amount = CONSOLE_INPUT.readDouble("Enter Amount: ");
+
+        if (!displayClientInfo(accountNumber)) {
+            return;
+        }
+
+        double amount = CONSOLE_INPUT.readDouble("\nEnter Amount: ");
 
         switch (type) {
             case DEPOSIT -> TRANSACTIONS_SERVICE.deposit(amount, accountNumber);
 
             case WITHDRAW -> TRANSACTIONS_SERVICE.withdraw(amount, accountNumber);
         }
+    }
+
+    private boolean displayClientInfo(String accountNumber) {
+        var client = CLIENT_SERVICE.findClientById(accountNumber);
+
+        if (client.isEmpty()) {
+            System.out.println("Client with account number (" + accountNumber + ") not found!");
+            return false;
+        }
+
+        CONSOLE_INPUT.printClientRecord(client.get());
+        return true;
+    }
+
+    private void printClientsBalances() {
+        List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
+
+        double totalBalances = 0;
+
+        System.out.printf("%-89s%n", "-".repeat(88));
+
+        System.out.printf(
+                "| %-5s | %-20s | %-35s | %-15s |%n",
+                "Id",
+                "Account Number",
+                "Client Name",
+                "Balance"
+        );
+
+        System.out.printf("%-89s%n", "-".repeat(88));
+
+        int id = 1;
+
+        for (String clientStr : dataList) {
+
+            Client client = CONSOLE_INPUT.convertLineToData(clientStr);
+
+            System.out.printf(
+                    "| %-5d | %-20s | %-35s | %-15.2f |%n",
+                    id++,
+                    client.accountNumber,
+                    client.name,
+                    client.accountBalance
+            );
+
+            totalBalances += client.accountBalance;
+        }
+
+        System.out.printf("%-89s%n", "-".repeat(88));
+
+        System.out.printf(
+                "%70s %,.2f%n",
+                " ", totalBalances
+        );
     }
 
 }
