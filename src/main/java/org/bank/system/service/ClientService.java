@@ -5,74 +5,106 @@ import org.bank.system.ui.ConsolePrinter;
 import org.bank.system.util.ClientMapper;
 import org.bank.system.util.ValidationUtil;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
 import static org.bank.system.config.ApplicationContext.*;
 
-public class ClientService {
+public class ClientService implements CRUD<Client, String> {
 
-    public void addClients() {
-        while (true) {
-            System.out.println("\nAdding New Client...\n");
-            addNewClient();
-
-            String message = "Client added successfully. Do you want to add another client (y-yes)/(n-no)? ";
-            if (!ValidationUtil.getYesNoConfirmation(message)) {
-                return;
-            }
-        }
-    }
-
-    public void addNewClient() {
-        Client client = CONSOLE_INPUT.readClientRecord();
-
-        List<String> dataList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
-
-        while (clientExist(client.accountNumber, dataList)) {
-            System.out.println("\nClient with " + client.accountNumber + " already exists, " +
-                    "enter anther account number...");
-
-            client.accountNumber = CONSOLE_INPUT.readString("Enter Account Number: ");
+    @Override
+    public Client create(Client client) {
+        if (client == null || client.accountNumber == null) {
+            throw new IllegalArgumentException("Client data cannot be null");
         }
 
-        addDataToFile(CLIENT_DATA, ClientMapper.toLine(client));
-    }
-
-    public void addDataToFile(String fileName, String Client) {
-        FILE_HANDLING.createFile(fileName);
-        FILE_HANDLING.writeToFile(fileName, Client);
-    }
-
-    private boolean clientExist(String accountNumber, List<String> dataList) {
-        for (String client : dataList) {
-            Client convertLineToData = ClientMapper.toClient(client);
-
-            if (convertLineToData.accountNumber.equals(accountNumber)) {
-                return true;
-            }
+        if (existsById(client.accountNumber)) {
+            throw new IllegalArgumentException("Client with account number " + client.accountNumber + " already exists.");
         }
 
-        return false;
+        FILE_HANDLING.createFile(CLIENT_DATA);
+        FILE_HANDLING.writeToFile(CLIENT_DATA, ClientMapper.toLine(client));
+        return client;
     }
 
-    public Optional<Client> findClientById(String id) {
+    private boolean existsById(String accountNumber) {
+        return findById(accountNumber).isPresent();
+    }
+
+    @Override
+    public Optional<Client> findById(String accountNumber) {
+        if (accountNumber == null || accountNumber.isBlank()) {
+            return Optional.empty();
+        }
+
         List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
-        for (String client : clientList) {
-            Client Client = ClientMapper.toClient(client);
+        for (String line : clientList) {
+            Client client = ClientMapper.toClient(line);
 
-            if (id.equals(Client.accountNumber)) {
-                return Optional.of(Client);
+            if (accountNumber.equals(client.accountNumber)) {
+                return Optional.of(client);
             }
-
         }
 
         return Optional.empty();
     }
 
+    public List<Client> findAll() {
+        List<String> clientLines = FILE_HANDLING.loadDataToList(CLIENT_DATA);
+        List<Client> clients = new ArrayList<>();
+
+        for (String line : clientLines) {
+            if (!line.isBlank()) {
+                clients.add(ClientMapper.toClient(line));
+            }
+        }
+        return clients;
+    }
+
+    @Override
+    public boolean update(String accountNumber, Client updatedClient) {
+        if (accountNumber == null || accountNumber.isBlank() || updatedClient == null) {
+            return false;
+        }
+
+        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
+        int targetIndex = findClientIndexById(clientList, accountNumber);
+
+        if (targetIndex == -1) {
+            return false;
+        }
+
+        updatedClient.accountNumber = accountNumber;
+        clientList.set(targetIndex, ClientMapper.toLine(updatedClient));
+        FILE_HANDLING.reWriteFile(CLIENT_DATA, clientList);
+
+        return true;
+    }
+
+    @Override
+    public boolean deleteById(String accountNumber) {
+        if (accountNumber == null || accountNumber.isBlank()) {
+            return false;
+        }
+
+        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
+        int targetIndex = findClientIndexById(clientList, accountNumber);
+
+        if (targetIndex == -1) {
+            return false;
+        }
+
+        clientList.remove(targetIndex);
+        FILE_HANDLING.reWriteFile(CLIENT_DATA, clientList);
+
+        return true;
+    }
+
     public int findClientIndexById(List<String> clientList, String accountNumber) {
-        if (clientList == null || accountNumber == null) {
+        if (clientList == null || clientList.isEmpty() ||
+                accountNumber == null || accountNumber.isBlank()) {
             return -1;
         }
 
@@ -88,61 +120,6 @@ public class ClientService {
         }
 
         return -1;
-    }
-
-    private boolean confirmAction(String operation) {
-        String message = "Are you sure you want to " + operation + " this (y/yes)-(n/no)? ";
-        return ValidationUtil.getYesNoConfirmation(message);
-    }
-
-    public void deleteClientById(String id) {
-        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
-
-        int targetIndex = getConfirmedClientIndex(clientList, id, "delete");
-
-        if (targetIndex == -1) {
-            return;
-        }
-
-        clientList.remove(targetIndex);
-        FILE_HANDLING.reWriteFile(CLIENT_DATA, clientList);
-
-        System.out.println("Client deleted successfully.");
-    }
-
-    public void updateClientById(String id) {
-        List<String> loadDataToList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
-
-        int targetIndex = getConfirmedClientIndex(loadDataToList, id, "update");
-
-        if (targetIndex == -1) {
-            return;
-        }
-
-        Client clientRecord = CONSOLE_INPUT.readClientRecord(id);
-        loadDataToList.set(targetIndex, ClientMapper.toLine(clientRecord));
-
-        FILE_HANDLING.reWriteFile(CLIENT_DATA, loadDataToList);
-        System.out.println("Client updated successfully.");
-    }
-
-    private int getConfirmedClientIndex(List<String> clientList, String id, String operation) {
-        int clientIndexById = findClientIndexById(clientList, id);
-
-        if (clientIndexById == -1) {
-            System.out.println("Client with account number (" + id + ") not found!");
-            return -1;
-        }
-
-        Client Client = ClientMapper.toClient(clientList.get(clientIndexById));
-        ConsolePrinter.printClientRecord(Client);
-
-        if (!confirmAction(operation)) {
-            System.out.println(operation + " operation cancelled.");
-            return -1;
-        }
-
-        return clientIndexById;
     }
 
 }

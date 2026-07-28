@@ -80,7 +80,7 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     private boolean displayClientInfo(String accountNumber) {
-        var client = CLIENT_SERVICE.findClientById(accountNumber);
+        var client = CLIENT_SERVICE.findById(accountNumber);
 
         if (client.isEmpty()) {
             System.out.println("Client with account number (" + accountNumber + ") not found!");

@@ -1,14 +1,14 @@
 package org.bank.system.main;
 
-import org.bank.system.ui.MainMenu;
+import org.bank.system.ui.ClientMenuUI;
 
 public class Application {
 
     public static void main(String[] args) {
 
-        MainMenu mainMenu = new MainMenu();
+        ClientMenuUI clientMenuUI = new ClientMenuUI();
 
-        mainMenu.start();
+        clientMenuUI.start();
 
     }
 
