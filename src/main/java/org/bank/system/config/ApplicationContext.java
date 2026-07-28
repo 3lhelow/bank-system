@@ -2,7 +2,6 @@ package org.bank.system.config;
 
 import org.bank.system.repository.FileRepository;
 import org.bank.system.ui.ConsoleInput;
-import org.bank.system.util.ClientMapper;
 
 import java.util.Scanner;
 
