@@ -55,24 +55,24 @@ public class MainMenu extends BaseMenu {
                 case 3:
                     clearScreen();
                     showAllClientsTable();
-                    String clientToDelete = CONSOLE_INPUT.clientInput("Which account number do you want to delete? ");
+                    String clientToDelete = CONSOLE_INPUT.readString("Which account number do you want to delete? ");
                     CLIENT_SERVICE.deleteClientById(clientToDelete);
                     break;
 
                 case 4:
                     clearScreen();
                     showAllClientsTable();
-                    String clientToUpdate = CONSOLE_INPUT.clientInput("Which account number do you want to update? ");
+                    String clientToUpdate = CONSOLE_INPUT.readString("Which account number do you want to update? ");
                     CLIENT_SERVICE.updateClientById(clientToUpdate);
                     break;
 
                 case 5:
                     clearScreen();
-                    String clientToFind = CONSOLE_INPUT.clientInput("What account number are you looking for? ");
+                    String clientToFind = CONSOLE_INPUT.readString("What account number are you looking for? ");
                     Optional<Client> clientById = CLIENT_SERVICE.findClientById(clientToFind);
 
                     clientById.ifPresentOrElse(
-                            CONSOLE_INPUT::printClientRecord,
+                            ConsolePrinter::printClientRecord,
                             () -> System.out.println("Client Not Found!!")
                     );
 

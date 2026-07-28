@@ -1,6 +1,7 @@
 package org.bank.system.service;
 
 import org.bank.system.model.Client;
+import org.bank.system.util.ClientMapper;
 
 import java.util.List;
 
@@ -25,7 +26,7 @@ public class TransactionsService {
             return;
         }
 
-        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
         int clientIndex = service.findClientIndexById(clientList, accountNumber);
 
         if (clientIndex == -1) {
@@ -34,7 +35,7 @@ public class TransactionsService {
         }
 
         String clientStr = clientList.get(clientIndex);
-        Client client = CONSOLE_INPUT.convertLineToData(clientStr);
+        Client client = ClientMapper.toClient(clientStr);
 
         if (type == TransactionType.WITHDRAW && amount > client.accountBalance) {
             System.out.println("Insufficient balance");
@@ -53,9 +54,9 @@ public class TransactionsService {
     }
 
     private void saveClient(List<String> clientList, int clientIndex, Client client) {
-        String updatedData = CONSOLE_INPUT.collectData(client);
+        String updatedData = ClientMapper.toLine(client);
         clientList.set(clientIndex, updatedData);
-        FILE_HANDLING.reWriteFile(PATH, clientList);
+        FILE_HANDLING.reWriteFile(CLIENT_DATA, clientList);
     }
 
     private String getOperationName(TransactionType type) {

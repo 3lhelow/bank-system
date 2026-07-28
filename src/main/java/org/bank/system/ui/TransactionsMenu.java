@@ -4,6 +4,7 @@ import org.bank.system.model.Client;
 import org.bank.system.service.ClientService;
 import org.bank.system.service.TransactionType;
 import org.bank.system.service.TransactionsService;
+import org.bank.system.util.ClientMapper;
 
 import java.util.List;
 
@@ -63,7 +64,7 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     private void processTransaction(TransactionType type) {
-        String accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
+        String accountNumber = CONSOLE_INPUT.readString("Enter Account Number: ");
 
         if (!displayClientInfo(accountNumber)) {
             return;
@@ -86,12 +87,12 @@ public class TransactionsMenu extends BaseMenu {
             return false;
         }
 
-        CONSOLE_INPUT.printClientRecord(client.get());
+        ConsolePrinter.printClientRecord(client.get());
         return true;
     }
 
     private void printClientsBalances() {
-        List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> dataList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
         double totalBalances = 0;
 
@@ -111,7 +112,7 @@ public class TransactionsMenu extends BaseMenu {
 
         for (String clientStr : dataList) {
 
-            Client client = CONSOLE_INPUT.convertLineToData(clientStr);
+            Client client = ClientMapper.toClient(clientStr);
 
             System.out.printf(
                     "| %-5d | %-20s | %-35s | %-15.2f |%n",

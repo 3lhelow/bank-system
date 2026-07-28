@@ -1,6 +1,8 @@
 package org.bank.system.service;
 
 import org.bank.system.model.Client;
+import org.bank.system.ui.ConsolePrinter;
+import org.bank.system.util.ClientMapper;
 import org.bank.system.util.ValidationUtil;
 
 import java.util.List;
@@ -23,18 +25,18 @@ public class ClientService {
     }
 
     public void addNewClient() {
-        Client client = CONSOLE_INPUT.clientRecord();
+        Client client = CONSOLE_INPUT.readClientRecord();
 
-        List<String> dataList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> dataList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
         while (clientExist(client.accountNumber, dataList)) {
             System.out.println("\nClient with " + client.accountNumber + " already exists, " +
                     "enter anther account number...");
 
-            client.accountNumber = CONSOLE_INPUT.clientInput("Enter Account Number: ");
+            client.accountNumber = CONSOLE_INPUT.readString("Enter Account Number: ");
         }
 
-        addDataToFile(PATH, CONSOLE_INPUT.collectData(client));
+        addDataToFile(CLIENT_DATA, ClientMapper.toLine(client));
     }
 
     public void addDataToFile(String fileName, String Client) {
@@ -44,7 +46,7 @@ public class ClientService {
 
     private boolean clientExist(String accountNumber, List<String> dataList) {
         for (String client : dataList) {
-            Client convertLineToData = CONSOLE_INPUT.convertLineToData(client);
+            Client convertLineToData = ClientMapper.toClient(client);
 
             if (convertLineToData.accountNumber.equals(accountNumber)) {
                 return true;
@@ -55,10 +57,10 @@ public class ClientService {
     }
 
     public Optional<Client> findClientById(String id) {
-        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
         for (String client : clientList) {
-            Client Client = CONSOLE_INPUT.convertLineToData(client);
+            Client Client = ClientMapper.toClient(client);
 
             if (id.equals(Client.accountNumber)) {
                 return Optional.of(Client);
@@ -78,7 +80,7 @@ public class ClientService {
 
         for (int i = 0; i < listSize; i++) {
             String currentClient = clientList.get(i);
-            Client client = CONSOLE_INPUT.convertLineToData(currentClient);
+            Client client = ClientMapper.toClient(currentClient);
 
             if (client.accountNumber.equals(accountNumber)) {
                 return i;
@@ -94,7 +96,7 @@ public class ClientService {
     }
 
     public void deleteClientById(String id) {
-        List<String> clientList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> clientList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
         int targetIndex = getConfirmedClientIndex(clientList, id, "delete");
 
@@ -103,13 +105,13 @@ public class ClientService {
         }
 
         clientList.remove(targetIndex);
-        FILE_HANDLING.reWriteFile(PATH, clientList);
+        FILE_HANDLING.reWriteFile(CLIENT_DATA, clientList);
 
         System.out.println("Client deleted successfully.");
     }
 
     public void updateClientById(String id) {
-        List<String> loadDataToList = FILE_HANDLING.loadDataToList(PATH);
+        List<String> loadDataToList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
 
         int targetIndex = getConfirmedClientIndex(loadDataToList, id, "update");
 
@@ -117,10 +119,10 @@ public class ClientService {
             return;
         }
 
-        Client clientRecord = CONSOLE_INPUT.clientRecordUpdate(id);
-        loadDataToList.set(targetIndex, CONSOLE_INPUT.collectData(clientRecord));
+        Client clientRecord = CONSOLE_INPUT.readClientRecord(id);
+        loadDataToList.set(targetIndex, ClientMapper.toLine(clientRecord));
 
-        FILE_HANDLING.reWriteFile(PATH, loadDataToList);
+        FILE_HANDLING.reWriteFile(CLIENT_DATA, loadDataToList);
         System.out.println("Client updated successfully.");
     }
 
@@ -132,8 +134,8 @@ public class ClientService {
             return -1;
         }
 
-        Client Client = CONSOLE_INPUT.convertLineToData(clientList.get(clientIndexById));
-        CONSOLE_INPUT.printClientRecord(Client);
+        Client Client = ClientMapper.toClient(clientList.get(clientIndexById));
+        ConsolePrinter.printClientRecord(Client);
 
         if (!confirmAction(operation)) {
             System.out.println(operation + " operation cancelled.");
