@@ -1,15 +1,14 @@
 package org.bank.system.service;
 
 import org.bank.system.model.Client;
-import org.bank.system.ui.ConsolePrinter;
 import org.bank.system.util.ClientMapper;
-import org.bank.system.util.ValidationUtil;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 
-import static org.bank.system.config.ApplicationContext.*;
+import static org.bank.system.config.ApplicationContext.CLIENT_DATA;
+import static org.bank.system.config.ApplicationContext.FILE_HANDLING;
 
 public class ClientService implements CRUD<Client, String> {
 

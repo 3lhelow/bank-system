@@ -29,9 +29,11 @@ public class ClientMenuUI extends BaseMenu {
     }
 
     private void showAllClientsTable() {
-        ClientTablePrinter.printHeader();
-        ClientTablePrinter.printTable();
-        ClientTablePrinter.printTableContent();
+//        ClientTablePrinter.printHeader();
+//        ClientTablePrinter.printTable();
+//        ClientTablePrinter.printTableContent();
+
+        ClientTablePrinter.print();
     }
 
     private void handleAddClients() {

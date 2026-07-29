@@ -9,45 +9,26 @@ import static org.bank.system.config.ApplicationContext.*;
 
 public class ClientTablePrinter {
 
-    public static void printHeader() {
-        long lines = FILE_HANDLING.fileLines(CLIENT_DATA);
+    private static final TablePrinter<Client> PRINTER = new TablePrinter<>(
+            "Client List",
+            new String[]{"Id", "Account Number", "Pin Code", "Client Name", "Phone", "Balance"},
+            new int[]{5, 20, 10, 35, 20, 15},
+            (client, id) -> new String[]{
+                    String.valueOf(id),
+                    client.accountNumber,
+                    String.valueOf(client.pinCode),
+                    client.name,
+                    client.phone,
+                    String.valueOf(client.accountBalance)
+            }
+    );
 
-        System.out.printf("%70s%n",
-                "Client List (" + lines + ") Client(s).");
+    public static void print() {
+        List<String> rowData = FILE_HANDLING.loadDataToList(CLIENT_DATA);
+        List<Client> clients = rowData.stream()
+                .map(ClientMapper::toClient)
+                .toList();
+
+        PRINTER.print(clients);
     }
-
-    public static void printTable() {
-        System.out.println("-".repeat(124));
-
-        System.out.printf("| %-5s | %-20s | %-10s | %-35s | %-20s | %-15s |%n",
-                "Id",
-                "Account Number",
-                "Pin Code",
-                "Client Name",
-                "Phone",
-                "Balance");
-
-        System.out.println("-".repeat(124));
-    }
-
-    public static void printTableContent() {
-        List<String> clientDataList = FILE_HANDLING.loadDataToList(CLIENT_DATA);
-
-        int id = 1;
-
-        for (String client : clientDataList) {
-            Client clientData = ClientMapper.toClient(client);
-
-            System.out.printf("| %-5s | %-20s | %-10s | %-35s | %-20s | %-15s |%n",
-                    id++,
-                    clientData.accountNumber,
-                    clientData.pinCode,
-                    clientData.name,
-                    clientData.phone,
-                    clientData.accountBalance);
-        }
-
-        System.out.println("-".repeat(124));
-    }
-
 }
