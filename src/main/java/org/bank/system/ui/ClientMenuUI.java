@@ -12,7 +12,7 @@ public class ClientMenuUI extends BaseMenu {
 
     private final ClientService CLIENT_SERVICE = new ClientService();
 
-    public void showMainMenu() {
+    private void showMainMenu() {
         String[] items = {
                 "[1] Show Client List.",
                 "[2] Add New Client.",

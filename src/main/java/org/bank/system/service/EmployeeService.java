@@ -19,6 +19,7 @@ public class EmployeeService {
 
         for (String line : loadDataToList) {
             Employee employee = EmployeeMapper.toEmployee(line);
+
             if (employee.getId().equals(id)) {
                 return Optional.of(employee);
             }
