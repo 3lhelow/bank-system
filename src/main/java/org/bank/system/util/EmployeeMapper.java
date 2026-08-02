@@ -6,6 +6,13 @@ import static org.bank.system.config.ApplicationContext.SEPARATOR;
 
 public class EmployeeMapper {
 
+    public static String toLine(Employee employee) {
+        return employee.getId() + SEPARATOR +
+                employee.getEmployeeName() + SEPARATOR +
+                employee.getPassword() + SEPARATOR +
+                employee.getPermissions() + SEPARATOR;
+    }
+
     public static Employee toEmployee(String lineData) {
         if (lineData == null || lineData.isBlank()) {
             throw new IllegalArgumentException("Data line is empty or null");

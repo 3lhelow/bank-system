@@ -33,7 +33,7 @@ public class Employee {
         return this.permissions == -1;
     }
 
-    public boolean hasPermissions() {
+    public boolean hasAnyPermission() {
         return this.permissions != 0;
     }
 

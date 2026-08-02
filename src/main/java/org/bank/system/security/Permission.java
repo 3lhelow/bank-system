@@ -2,32 +2,27 @@ package org.bank.system.security;
 
 public enum Permission {
 
-    SHOW_CLIENT_LIST(1),
-    ADD_NEW_CLIENT(2),
-    DELETE_CLIENT(4),
-    UPDATE_CLIENT(8),
-    FIND_CLIENT(16),
-    TRANSACTIONS(32),
-    MANAGE_USERS(64);
+    SHOW_CLIENT_LIST(1, "Show Client List"),
+    ADD_NEW_CLIENT(2, "Add New Client"),
+    DELETE_CLIENT(4, "Delete Client"),
+    UPDATE_CLIENT(8, "Update Client"),
+    FIND_CLIENT(16, "Find Client"),
+    TRANSACTIONS(32, "Transactions"),
+    MANAGE_USERS(64, "Manage Users");
 
     private final int value;
+    private final String displayName;
 
-    Permission(int value) {
+    Permission(int value, String displayName) {
         this.value = value;
+        this.displayName = displayName;
     }
 
     public int getValue() {
         return value;
     }
 
-    public static int getAllPermissions() {
-        int total = 0;
-
-        for (Permission permission : Permission.values()) {
-            total |= permission.getValue(); // total += permission.getValue();
-        }
-
-        return total;
+    public String getDisplayName() {
+        return displayName;
     }
-
 }

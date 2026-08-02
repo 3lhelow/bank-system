@@ -20,7 +20,8 @@ public class ClientMenuUI extends BaseMenu {
                 "[4] Update Client Info.",
                 "[5] Find Client.",
                 "[6] Transactions.",
-                "[7] Exit."
+                "[7] Manage Employees.",
+                "[8] Logout."
         };
 
         printMenuItems(items);
@@ -33,7 +34,7 @@ public class ClientMenuUI extends BaseMenu {
 //        ClientTablePrinter.printTable();
 //        ClientTablePrinter.printTableContent();
 
-        ClientTablePrinter.print();
+        ClientTablePrinter.print(CLIENT_SERVICE.findAll());
     }
 
     private void handleAddClients() {
@@ -102,13 +103,23 @@ public class ClientMenuUI extends BaseMenu {
         }
     }
 
+    private void handleFindClient() {
+        String clientToFind = CONSOLE_INPUT.readString("What account number are you looking for? ");
+        Optional<Client> client = CLIENT_SERVICE.findById(clientToFind);
+
+        client.ifPresentOrElse(
+                ConsolePrinter::printClientRecord,
+                () -> System.out.println("Client Not Found!!")
+        );
+    }
+
     public void start() {
         while (true) {
             clearScreen();
             printMenuHeader("Main Menu Screen");
             showMainMenu();
 
-            int choice = readMenuChoice("What would you like to do? [1-7]: ", 1, 7);
+            int choice = readMenuChoice("What would you like to do? [1-8]: ", 1, 8);
 
             switch (choice) {
                 case 1:
@@ -135,13 +146,7 @@ public class ClientMenuUI extends BaseMenu {
 
                 case 5:
                     clearScreen();
-                    String clientToFind = CONSOLE_INPUT.readString("What account number are you looking for? ");
-                    Optional<Client> clientById = CLIENT_SERVICE.findById(clientToFind);
-
-                    clientById.ifPresentOrElse(
-                            ConsolePrinter::printClientRecord,
-                            () -> System.out.println("Client Not Found!!")
-                    );
+                    handleFindClient();
 
                     break;
 
@@ -150,6 +155,10 @@ public class ClientMenuUI extends BaseMenu {
                     break;
 
                 case 7:
+                    new EmployeeMenuUI().start();
+                    break;
+
+                case 8:
                     System.out.println("\nThank you for using our Bank System. Goodbye!");
                     return;
             }

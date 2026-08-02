@@ -1,11 +1,8 @@
 package org.bank.system.ui;
 
 import org.bank.system.model.Client;
-import org.bank.system.util.ClientMapper;
 
 import java.util.List;
-
-import static org.bank.system.config.ApplicationContext.*;
 
 public class ClientTablePrinter {
 
@@ -23,12 +20,7 @@ public class ClientTablePrinter {
             }
     );
 
-    public static void print() {
-        List<String> rowData = FILE_HANDLING.loadDataToList(CLIENT_DATA);
-        List<Client> clients = rowData.stream()
-                .map(ClientMapper::toClient)
-                .toList();
-
+    public static void print(List<Client> clients) {
         PRINTER.print(clients);
     }
 }

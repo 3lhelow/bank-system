@@ -1,12 +1,8 @@
 package org.bank.system.ui;
 
 import org.bank.system.model.Employee;
-import org.bank.system.util.EmployeeMapper;
 
 import java.util.List;
-
-import static org.bank.system.config.ApplicationContext.EMPLOYEE_DATA;
-import static org.bank.system.config.ApplicationContext.FILE_HANDLING;
 
 public class EmployeeTablePrinter {
 
@@ -22,12 +18,7 @@ public class EmployeeTablePrinter {
             }
     );
 
-    public static void print() {
-        List<String> rawData = FILE_HANDLING.loadDataToList(EMPLOYEE_DATA);
-        List<Employee> employees = rawData.stream()
-                .map(EmployeeMapper::toEmployee)
-                .toList();
-
+    public static void print(List<Employee> employees) {
         PRINTER.print(employees);
     }
 

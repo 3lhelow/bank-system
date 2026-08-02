@@ -9,7 +9,7 @@ public class Authentication {
     public boolean validateCredentials(String id, String password) {
         if (!isInputValid(id, password)) return false;
 
-        return employeeService.findEmployee(id)
+        return employeeService.findById(id)
                 .map(emp -> emp.getPassword().equals(password))
                 .orElse(false);
     }
