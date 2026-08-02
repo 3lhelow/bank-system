@@ -1,6 +1,7 @@
 package org.bank.system.service;
 
 import org.bank.system.model.Employee;
+import org.bank.system.security.Permission;
 import org.bank.system.util.EmployeeMapper;
 
 import java.util.ArrayList;
@@ -10,6 +11,8 @@ import java.util.Optional;
 import static org.bank.system.config.ApplicationContext.*;
 
 public class EmployeeService implements CRUD<Employee, String> {
+
+    private static final String ADMIN_ID = "917e242f";
 
     @Override
     public Employee create(Employee employee) {
@@ -75,12 +78,7 @@ public class EmployeeService implements CRUD<Employee, String> {
             return false;
         }
 
-        Employee updatedEmployee = new Employee(
-                id,
-                employee.getEmployeeName(),
-                employee.getPassword(),
-                employee.getPermissions()
-        );
+        Employee updatedEmployee = prepareEmployeeWithPermissions(id, employee);
 
         employeeRecords.set(targetIndex, EmployeeMapper.toLine(updatedEmployee));
         saveEmployeeRecords(employeeRecords);
@@ -88,10 +86,25 @@ public class EmployeeService implements CRUD<Employee, String> {
         return true;
     }
 
+    private Employee prepareEmployeeWithPermissions(String id, Employee employee) {
+        int permissions = isAdmin(id) ? Permission.getAllPermissions() : employee.getPermissions();
+
+        return new Employee(
+                id,
+                employee.getEmployeeName(),
+                employee.getPassword(),
+                permissions
+        );
+    }
+
     @Override
     public boolean deleteById(String id) {
         if (id == null || id.isBlank()) {
             return false;
+        }
+
+        if (isAdmin(id)) {
+            throw new IllegalStateException("The administrator account cannot be deleted.");
         }
 
         List<String> employeeRecords = loadEmployeeRecords();
@@ -105,6 +118,10 @@ public class EmployeeService implements CRUD<Employee, String> {
         saveEmployeeRecords(employeeRecords);
 
         return true;
+    }
+
+    private boolean isAdmin(String id) {
+        return ADMIN_ID.equals(id);
     }
 
     private boolean existsById(String id) {

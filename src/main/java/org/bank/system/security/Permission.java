@@ -18,6 +18,20 @@ public enum Permission {
         this.displayName = displayName;
     }
 
+    public static int getAllPermissions() {
+        return -1;
+    }
+
+    public static int getSumOfAllPermissions() {
+        int total = 0;
+
+        for (Permission permission : Permission.values()) {
+            total |= permission.getValue(); // total += permission.getValue();
+        }
+
+        return total; // 127
+    }
+
     public int getValue() {
         return value;
     }

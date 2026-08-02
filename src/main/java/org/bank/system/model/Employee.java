@@ -30,7 +30,7 @@ public class Employee {
     }
 
     public boolean hasAllPermissions() {
-        return this.permissions == -1;
+        return this.permissions == Permission.getAllPermissions();
     }
 
     public boolean hasAnyPermission() {
