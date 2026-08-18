@@ -44,53 +44,53 @@ public class EmployeeMenuUI extends BaseMenu {
         employee.setEmployeeName(username);
         employee.setPassword(password);
 
-        if (ValidationUtil.getYesNoConfirmation("Do you want to give full access? ")) {
+        if (ValidationUtil.getYesNoConfirmation("Do you want to give full access? (y/n): ")) {
             employee.setPermissions(Permission.getAllPermissions());
+        } else {
+            System.out.println("\nDo you want to give access to:\n");
 
-            EMPLOYEE_SERVICE.create(employee);
-
-            if (EMPLOYEE_SERVICE.findById(employee.getId()).isPresent()) {
-                System.out.println("Employee add successfully");
+            if (ValidationUtil.getYesNoConfirmation("Show Client List? (y/n): ")) {
+                employee.addPermission(Permission.SHOW_CLIENT_LIST);
             }
 
-            return;
-        }
+            if (ValidationUtil.getYesNoConfirmation("Add New Client? (y/n): ")) {
+                employee.addPermission(Permission.ADD_NEW_CLIENT);
+            }
 
-        System.out.println("\nDo you want to give access to: \n");
+            if (ValidationUtil.getYesNoConfirmation("Delete Client? (y/n): ")) {
+                employee.addPermission(Permission.DELETE_CLIENT);
+            }
 
-        if (ValidationUtil.getYesNoConfirmation("Show Client List? (y/n)")) {
-            employee.addPermission(Permission.SHOW_CLIENT_LIST);
-        }
+            if (ValidationUtil.getYesNoConfirmation("Update Client Info? (y/n): ")) {
+                employee.addPermission(Permission.UPDATE_CLIENT);
+            }
 
-        if (ValidationUtil.getYesNoConfirmation("Add New Client? (y/n)")) {
-            employee.addPermission(Permission.ADD_NEW_CLIENT);
-        }
+            if (ValidationUtil.getYesNoConfirmation("Find Client? (y/n): ")) {
+                employee.addPermission(Permission.FIND_CLIENT);
+            }
 
-        if (ValidationUtil.getYesNoConfirmation("Delete Client? (y/n)")) {
-            employee.addPermission(Permission.DELETE_CLIENT);
-        }
+            if (ValidationUtil.getYesNoConfirmation("Transactions? (y/n): ")) {
+                employee.addPermission(Permission.TRANSACTIONS);
+            }
 
-        if (ValidationUtil.getYesNoConfirmation("Update Client Info? (y/n)")) {
-            employee.addPermission(Permission.UPDATE_CLIENT);
-        }
-
-        if (ValidationUtil.getYesNoConfirmation("Find Client? (y/n)")) {
-            employee.addPermission(Permission.FIND_CLIENT);
-        }
-
-        if (ValidationUtil.getYesNoConfirmation("Transactions? (y/n)")) {
-            employee.addPermission(Permission.TRANSACTIONS);
-        }
-
-        if (ValidationUtil.getYesNoConfirmation("Manage Employees? (y/n)")) {
-            employee.addPermission(Permission.MANAGE_USERS);
+            if (ValidationUtil.getYesNoConfirmation("Manage Employees? (y/n): ")) {
+                employee.addPermission(Permission.MANAGE_USERS);
+            }
         }
 
         EMPLOYEE_SERVICE.create(employee);
 
         if (EMPLOYEE_SERVICE.findById(employee.getId()).isPresent()) {
-            System.out.println("Employee add successfully");
+            System.out.println("Employee added successfully.");
         }
+    }
+
+    private void handleAddEmployees() {
+        do {
+            handleAddEmployee();
+        } while (ValidationUtil.getYesNoConfirmation(
+                "\nDo you want to add another employee? (y/n): "
+        ));
     }
 
     private void handleDeleteEmployee() {
@@ -145,7 +145,7 @@ public class EmployeeMenuUI extends BaseMenu {
 
                 case 2:
                     clearScreen();
-                    handleAddEmployee();
+                    handleAddEmployees();
                     break;
 
                 case 3:
