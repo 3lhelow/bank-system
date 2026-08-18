@@ -1,7 +1,9 @@
 package org.bank.system.ui;
 
 import org.bank.system.model.Employee;
+import org.bank.system.security.Permission;
 import org.bank.system.service.EmployeeService;
+import org.bank.system.util.ValidationUtil;
 
 import java.util.Optional;
 
@@ -31,6 +33,89 @@ public class EmployeeMenuUI extends BaseMenu {
         EmployeeTablePrinter.print(EMPLOYEE_SERVICE.findAll());
     }
 
+    private void handleAddEmployee() {
+        printMenuHeader("Add New Employee Screen");
+
+        Employee employee = new Employee();
+
+        String username = CONSOLE_INPUT.readString("Username: ");
+        String password = CONSOLE_INPUT.readString("Password: ");
+
+        employee.setEmployeeName(username);
+        employee.setPassword(password);
+
+        if (ValidationUtil.getYesNoConfirmation("Do you want to give full access? ")) {
+            employee.setPermissions(Permission.getAllPermissions());
+
+            EMPLOYEE_SERVICE.create(employee);
+
+            if (EMPLOYEE_SERVICE.findById(employee.getId()).isPresent()) {
+                System.out.println("Employee add successfully");
+            }
+
+            return;
+        }
+
+        System.out.println("\nDo you want to give access to: \n");
+
+        if (ValidationUtil.getYesNoConfirmation("Show Client List? (y/n)")) {
+            employee.addPermission(Permission.SHOW_CLIENT_LIST);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Add New Client? (y/n)")) {
+            employee.addPermission(Permission.ADD_NEW_CLIENT);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Delete Client? (y/n)")) {
+            employee.addPermission(Permission.DELETE_CLIENT);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Update Client Info? (y/n)")) {
+            employee.addPermission(Permission.UPDATE_CLIENT);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Find Client? (y/n)")) {
+            employee.addPermission(Permission.FIND_CLIENT);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Transactions? (y/n)")) {
+            employee.addPermission(Permission.TRANSACTIONS);
+        }
+
+        if (ValidationUtil.getYesNoConfirmation("Manage Employees? (y/n)")) {
+            employee.addPermission(Permission.MANAGE_USERS);
+        }
+
+        EMPLOYEE_SERVICE.create(employee);
+
+        if (EMPLOYEE_SERVICE.findById(employee.getId()).isPresent()) {
+            System.out.println("Employee add successfully");
+        }
+    }
+
+    private void handleDeleteEmployee() {
+        String id = CONSOLE_INPUT.readString("Which employee id do you want to delete? ");
+
+        Optional<Employee> findEmployeeOptional = EMPLOYEE_SERVICE.findById(id);
+
+        if (findEmployeeOptional.isEmpty()) {
+            System.out.println("Employee with id (" + id + ") not found!");
+            return;
+        }
+
+        ConsolePrinter.printEmployeeRecord(findEmployeeOptional.get());
+
+        if (ValidationUtil.getYesNoConfirmation("Are you sure you want to delete this employee (y/n)? ")) {
+            boolean isDeleted = EMPLOYEE_SERVICE.deleteById(id);
+
+            if (isDeleted) System.out.println("Employee deleted successfully.");
+
+        } else {
+            System.out.println("Delete operation cancelled.");
+        }
+
+    }
+
     private void handleFindEmployee() {
         String employeeToFind = CONSOLE_INPUT.readString("What employee id are you looking for? ");
         Optional<Employee> employee = EMPLOYEE_SERVICE.findById(employeeToFind);
@@ -40,6 +125,8 @@ public class EmployeeMenuUI extends BaseMenu {
                 () -> System.out.println("Employee Not Found!!")
         );
     }
+
+
 
 
     public void start() {
@@ -54,6 +141,16 @@ public class EmployeeMenuUI extends BaseMenu {
                 case 1:
                     clearScreen();
                     showAllEmployeesTable();
+                    break;
+
+                case 2:
+                    clearScreen();
+                    handleAddEmployee();
+                    break;
+
+                case 3:
+                    clearScreen();
+                    handleDeleteEmployee();
                     break;
 
                 case 5:

@@ -11,6 +11,10 @@ public class Employee {
     private String password;
     private int permissions;
 
+    public Employee() {
+        this.id = UUID.randomUUID().toString().substring(0, 8);
+    }
+
     public Employee(String employeeName, String password, int permissions) {
         this(
                 UUID.randomUUID().toString().substring(0, 8),
