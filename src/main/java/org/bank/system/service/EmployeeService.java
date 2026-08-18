@@ -71,6 +71,10 @@ public class EmployeeService implements CRUD<Employee, String> {
             return false;
         }
 
+        if (isAdmin(id)) {
+            throw new IllegalStateException("The administrator account cannot be updated.");
+        }
+
         List<String> employeeRecords = loadEmployeeRecords();
         int targetIndex = findEmployeeIndexById(employeeRecords, id);
 

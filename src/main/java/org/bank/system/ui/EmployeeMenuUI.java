@@ -44,39 +44,7 @@ public class EmployeeMenuUI extends BaseMenu {
         employee.setEmployeeName(username);
         employee.setPassword(password);
 
-        if (ValidationUtil.getYesNoConfirmation("Do you want to give full access? (y/n): ")) {
-            employee.setPermissions(Permission.getAllPermissions());
-        } else {
-            System.out.println("\nDo you want to give access to:\n");
-
-            if (ValidationUtil.getYesNoConfirmation("Show Client List? (y/n): ")) {
-                employee.addPermission(Permission.SHOW_CLIENT_LIST);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Add New Client? (y/n): ")) {
-                employee.addPermission(Permission.ADD_NEW_CLIENT);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Delete Client? (y/n): ")) {
-                employee.addPermission(Permission.DELETE_CLIENT);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Update Client Info? (y/n): ")) {
-                employee.addPermission(Permission.UPDATE_CLIENT);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Find Client? (y/n): ")) {
-                employee.addPermission(Permission.FIND_CLIENT);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Transactions? (y/n): ")) {
-                employee.addPermission(Permission.TRANSACTIONS);
-            }
-
-            if (ValidationUtil.getYesNoConfirmation("Manage Employees? (y/n): ")) {
-                employee.addPermission(Permission.MANAGE_USERS);
-            }
-        }
+        configurePermissions(employee);
 
         EMPLOYEE_SERVICE.create(employee);
 
@@ -94,6 +62,8 @@ public class EmployeeMenuUI extends BaseMenu {
     }
 
     private void handleDeleteEmployee() {
+        printMenuHeader("Delete Employee Screen");
+
         String id = CONSOLE_INPUT.readString("Which employee id do you want to delete? ");
 
         Optional<Employee> findEmployeeOptional = EMPLOYEE_SERVICE.findById(id);
@@ -116,7 +86,36 @@ public class EmployeeMenuUI extends BaseMenu {
 
     }
 
+    private void handleUpdateEmployee() {
+        printMenuHeader("Update Employee Screen");
+
+        String id = CONSOLE_INPUT.readString("Enter Employee ID: ");
+
+        Optional<Employee> employeeOptional = EMPLOYEE_SERVICE.findById(id);
+
+        if (employeeOptional.isEmpty()) {
+            System.out.println("Employee not found.");
+            return;
+        }
+
+        Employee employee = employeeOptional.get();
+        ConsolePrinter.printEmployeeRecord(employee);
+
+        if (!ValidationUtil.getYesNoConfirmation("Are you sure you want to update this employee? (y/n): ")) {
+            System.out.println("Update operation cancelled.");
+            return;
+        }
+
+        updatePassword(employee);
+        configurePermissions(employee);
+
+        EMPLOYEE_SERVICE.update(id, employee);
+        System.out.println("\nEmployee updated successfully.");
+    }
+
     private void handleFindEmployee() {
+        printMenuHeader("Find Employee Screen");
+
         String employeeToFind = CONSOLE_INPUT.readString("What employee id are you looking for? ");
         Optional<Employee> employee = EMPLOYEE_SERVICE.findById(employeeToFind);
 
@@ -126,8 +125,35 @@ public class EmployeeMenuUI extends BaseMenu {
         );
     }
 
+    private void configurePermissions(Employee employee) {
+        if (ValidationUtil.getYesNoConfirmation("Do you want to give full access? (y/n): ")) {
+            employee.setPermissions(Permission.getAllPermissions());
+            return;
+        }
+        System.out.println("\nDo you want to give access to:\n");
+        askAndAddPermission(employee, Permission.SHOW_CLIENT_LIST, "Show Client List? (y/n): ");
+        askAndAddPermission(employee, Permission.ADD_NEW_CLIENT, "Add New Client? (y/n): ");
+        askAndAddPermission(employee, Permission.DELETE_CLIENT, "Delete Client? (y/n): ");
+        askAndAddPermission(employee, Permission.UPDATE_CLIENT, "Update Client Info? (y/n): ");
+        askAndAddPermission(employee, Permission.FIND_CLIENT, "Find Client? (y/n): ");
+        askAndAddPermission(employee, Permission.TRANSACTIONS, "Transactions? (y/n): ");
+        askAndAddPermission(employee, Permission.MANAGE_USERS, "Manage Employees? (y/n): ");
+    }
 
+    private void askAndAddPermission(Employee employee, Permission permission, String question) {
+        if (ValidationUtil.getYesNoConfirmation(question)) {
+            employee.addPermission(permission);
+        }
+    }
 
+    private void updatePassword(Employee employee) {
+        String message = "Enter new password (press Enter to keep current password): ";
+        String newPassword = CONSOLE_INPUT.readString(message);
+
+        if (!newPassword.isBlank()) {
+            employee.setPassword(newPassword);
+        }
+    }
 
     public void start() {
         while (true) {
@@ -151,6 +177,11 @@ public class EmployeeMenuUI extends BaseMenu {
                 case 3:
                     clearScreen();
                     handleDeleteEmployee();
+                    break;
+
+                case 4:
+                    clearScreen();
+                    handleUpdateEmployee();
                     break;
 
                 case 5:
