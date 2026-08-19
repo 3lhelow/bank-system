@@ -1,6 +1,7 @@
 package org.bank.system.ui;
 
 import org.bank.system.model.Client;
+import org.bank.system.security.Permission;
 import org.bank.system.service.ClientService;
 import org.bank.system.util.ValidationUtil;
 
@@ -30,9 +31,9 @@ public class ClientMenuUI extends BaseMenu {
     }
 
     private void showAllClientsTable() {
-//        ClientTablePrinter.printHeader();
-//        ClientTablePrinter.printTable();
-//        ClientTablePrinter.printTableContent();
+        if (!checkAccessRight(Permission.SHOW_CLIENT_LIST)) {
+            return;
+        }
 
         ClientTablePrinter.print(CLIENT_SERVICE.findAll());
     }
@@ -160,12 +161,17 @@ public class ClientMenuUI extends BaseMenu {
 
                 case 8:
                     System.out.println("\nThank you for using our Bank System. Goodbye!");
+                    pauseScreen("login screen");
                     return;
             }
 
-            System.out.print("\nPress Enter to return to Main Menu...");
-            SCANNER.nextLine();
+            pauseScreen("Main Menu");
         }
+    }
+
+    private void pauseScreen(String destination) {
+        System.out.print("\nPress Enter to return to " + destination + " ...");
+        SCANNER.nextLine();
     }
 
 }

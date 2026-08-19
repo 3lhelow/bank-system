@@ -1,5 +1,6 @@
 package org.bank.system.config;
 
+import org.bank.system.model.Employee;
 import org.bank.system.repository.FileRepository;
 import org.bank.system.ui.ConsoleInput;
 
@@ -18,5 +19,7 @@ public final class ApplicationContext {
     public static final String SEPARATOR = "#//#";
 
     public static final ConsoleInput CONSOLE_INPUT = new ConsoleInput();
+
+    public static Employee LOGGED_IN_EMPLOYEE = new Employee();
 
 }

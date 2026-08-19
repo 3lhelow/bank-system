@@ -6,9 +6,13 @@ public class Application {
 
     public static void main(String[] args) {
 
-        MainMenuUI dashboard = new MainMenuUI();
+        while (true) {
 
-        dashboard.start();
+            MainMenuUI dashboard = new MainMenuUI();
+
+            dashboard.start();
+
+        }
 
     }
 

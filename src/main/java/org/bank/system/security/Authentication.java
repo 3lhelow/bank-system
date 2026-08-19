@@ -1,6 +1,10 @@
 package org.bank.system.security;
 
+import org.bank.system.config.ApplicationContext;
+import org.bank.system.model.Employee;
 import org.bank.system.service.EmployeeService;
+
+import java.util.Optional;
 
 public class Authentication {
 
@@ -9,9 +13,17 @@ public class Authentication {
     public boolean validateCredentials(String id, String password) {
         if (!isInputValid(id, password)) return false;
 
-        return employeeService.findById(id)
+        Optional<Employee> optionalEmployee = employeeService.findById(id);
+
+        Boolean employeeExist = optionalEmployee
                 .map(emp -> emp.getPassword().equals(password))
                 .orElse(false);
+
+        if (employeeExist) {
+            ApplicationContext.LOGGED_IN_EMPLOYEE = optionalEmployee.get();
+        }
+
+        return employeeExist;
     }
 
     private boolean isInputValid(String id, String password) {

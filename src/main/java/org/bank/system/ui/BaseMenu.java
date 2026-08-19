@@ -1,5 +1,6 @@
 package org.bank.system.ui;
 
+import org.bank.system.security.Permission;
 import org.bank.system.util.ValidationUtil;
 
 import java.io.IOException;
@@ -81,6 +82,18 @@ public abstract class BaseMenu {
             System.out.print("\033[H\033[2J");
             System.out.flush();
         }
+    }
+
+    protected boolean checkAccessRight(Permission permission) {
+        if (!LOGGED_IN_EMPLOYEE.hasPermissions(permission)) {
+            String message = "Access Denied!";
+            int padding = (TOTAL_WIDTH - message.length()) / 2;
+            String format = "%" + (padding + message.length()) + "s%n";
+            System.out.printf(format, message);
+
+            return false;
+        }
+        return true;
     }
 
 }
