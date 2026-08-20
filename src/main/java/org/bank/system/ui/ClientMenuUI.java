@@ -8,6 +8,7 @@ import org.bank.system.util.ValidationUtil;
 import java.util.Optional;
 
 import static org.bank.system.config.ApplicationContext.*;
+import org.bank.system.security.PermissionUtils;
 
 public class ClientMenuUI extends BaseMenu {
 
@@ -30,17 +31,23 @@ public class ClientMenuUI extends BaseMenu {
         System.out.println("=".repeat(TOTAL_WIDTH));
     }
 
-    private void showAllClientsTable() {
-        if (!checkAccessRight(Permission.SHOW_CLIENT_LIST)) {
-            return;
+    private void executeWithPermission(Permission permission, Runnable action) {
+        if (PermissionUtils.checkAccessRight(permission)) {
+            action.run();
+        } else {
+            printCenteredMessage("Access Denied!");
         }
+    }
 
+    private void showAllClientsTable() {
+        printSessionInfo();
         ClientTablePrinter.print(CLIENT_SERVICE.findAll());
     }
 
     private void handleAddClients() {
         do {
-            System.out.println("\nAdding New Client...\n");
+            printMenuHeader("Adding New Client");
+//            System.out.println("\nAdding New Client...\n");
             Client client = CONSOLE_INPUT.readClientRecord();
 
             try {
@@ -105,6 +112,8 @@ public class ClientMenuUI extends BaseMenu {
     }
 
     private void handleFindClient() {
+        printMenuHeader("Find Client");
+
         String clientToFind = CONSOLE_INPUT.readString("What account number are you looking for? ");
         Optional<Client> client = CLIENT_SERVICE.findById(clientToFind);
 
@@ -125,38 +134,45 @@ public class ClientMenuUI extends BaseMenu {
             switch (choice) {
                 case 1:
                     clearScreen();
-                    showAllClientsTable();
+                    executeWithPermission(Permission.SHOW_CLIENT_LIST, this::showAllClientsTable);
                     break;
 
                 case 2:
                     clearScreen();
-                    handleAddClients();
+                    executeWithPermission(Permission.ADD_NEW_CLIENT, this::handleAddClients);
                     break;
 
                 case 3:
                     clearScreen();
-                    showAllClientsTable();
-                    handleDeleteClient();
+                    executeWithPermission(Permission.DELETE_CLIENT, () -> {
+                        showAllClientsTable();
+                        handleDeleteClient();
+                    });
                     break;
 
                 case 4:
                     clearScreen();
-                    showAllClientsTable();
-                    handleUpdateClient();
+                    executeWithPermission(Permission.UPDATE_CLIENT, () -> {
+                        showAllClientsTable();
+                        handleUpdateClient();
+                    });
                     break;
 
                 case 5:
                     clearScreen();
-                    handleFindClient();
-
+                    executeWithPermission(Permission.FIND_CLIENT, this::handleFindClient);
                     break;
 
                 case 6:
-                    new TransactionsMenu().start();
+                    clearScreen();
+                    executeWithPermission(Permission.TRANSACTIONS,
+                            () -> new TransactionsMenu().start());
                     break;
 
                 case 7:
-                    new EmployeeMenuUI().start();
+                    clearScreen();
+                    executeWithPermission(Permission.MANAGE_USERS,
+                            () -> new EmployeeMenuUI().start());
                     break;
 
                 case 8:

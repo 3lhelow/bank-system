@@ -5,6 +5,8 @@ import org.bank.system.model.Employee;
 import java.util.ArrayList;
 import java.util.List;
 
+import static org.bank.system.config.ApplicationContext.LOGGED_IN_EMPLOYEE;
+
 public class PermissionUtils {
 
     private PermissionUtils() {}
@@ -21,6 +23,10 @@ public class PermissionUtils {
         }
 
         return permissions;
+    }
+
+    public static boolean checkAccessRight(Permission permission) {
+        return LOGGED_IN_EMPLOYEE.hasPermissions(permission);
     }
 
 }

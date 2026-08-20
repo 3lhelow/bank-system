@@ -1,23 +1,30 @@
 package org.bank.system.ui;
 
-import org.bank.system.security.Permission;
 import org.bank.system.util.ValidationUtil;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.Objects;
 
-import static org.bank.system.config.ApplicationContext.*;
+import static org.bank.system.config.ApplicationContext.LOGGED_IN_EMPLOYEE;
+import static org.bank.system.config.ApplicationContext.SCANNER;
 
 public abstract class BaseMenu {
 
     protected static final int TOTAL_WIDTH = 50;
 
     protected void printMenuHeader(String title) {
+        printSessionInfo();
+
         System.out.println("=".repeat(TOTAL_WIDTH));
 
-        int padding = (TOTAL_WIDTH - title.length()) / 2;
-        String format = "%" + (padding + title.length()) + "s%n";
+//        int padding = (TOTAL_WIDTH - title.length()) / 2;
+//        String format = "%" + (padding + title.length()) + "s%n";
+//
+//        System.out.printf(format, title);
 
-        System.out.printf(format, title);
+        printCenteredMessage(title);
 
         System.out.println("=".repeat(TOTAL_WIDTH));
     }
@@ -84,16 +91,17 @@ public abstract class BaseMenu {
         }
     }
 
-    protected boolean checkAccessRight(Permission permission) {
-        if (!LOGGED_IN_EMPLOYEE.hasPermissions(permission)) {
-            String message = "Access Denied!";
-            int padding = (TOTAL_WIDTH - message.length()) / 2;
-            String format = "%" + (padding + message.length()) + "s%n";
-            System.out.printf(format, message);
+    protected void printCenteredMessage(String message) {
+        int padding = (TOTAL_WIDTH - message.length()) / 2;
+        String format = "%" + (padding + message.length()) + "s%n";
+        System.out.printf(format, message);
+    }
 
-            return false;
-        }
-        return true;
+    protected void printSessionInfo() {
+        String employeeName = Objects.requireNonNullElse(LOGGED_IN_EMPLOYEE.getEmployeeName(), "");
+        String formattedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+
+        System.out.printf("User: %-20s Date: %s%n", employeeName, formattedDate);
     }
 
 }

@@ -9,10 +9,13 @@ public class LoginUI extends BaseMenu {
     private final Authentication AUTH = new Authentication();
 
     public void loginScreen() {
-        while (true) {
-            clearScreen();
-            printMenuHeader("Login Screen");
+        int attemptsCount = 0;
+        int maxAttempts = 3;
 
+        clearScreen();
+        printMenuHeader("Login Screen");
+
+        do {
             String employeeId = readEmployeeId();
             String employeePassword = readPassword();
 
@@ -20,14 +23,19 @@ public class LoginUI extends BaseMenu {
                 return;
             }
 
+            attemptsCount++;
             System.out.println("\nInvalid ID or Password. Please try again.");
-            pauseScreen();
-        }
-    }
 
-    private void pauseScreen() {
-        System.out.print("Enter to continue...");
-        SCANNER.nextLine();
+            if (attemptsCount < maxAttempts) {
+                int remainingAttempts = maxAttempts - attemptsCount;
+                System.out.println("You have " + remainingAttempts + " trial(s) left.\n");
+            } else {
+                System.out.println("Maximum login attempts reached. System lock out.");
+            }
+
+        } while (attemptsCount < maxAttempts);
+
+        System.exit(0);
     }
 
     private String readEmployeeId() {
