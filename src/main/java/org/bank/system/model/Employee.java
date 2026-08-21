@@ -85,4 +85,13 @@ public class Employee {
     public void setPermissions(int permissions) {
         this.permissions = permissions;
     }
+
+    @Override
+    public String toString() {
+        return "Employee{" +
+                "employeeName='" + employeeName + '\'' +
+                ", password='" + password + '\'' +
+                ", permissions=" + permissions +
+                '}';
+    }
 }

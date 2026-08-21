@@ -1,10 +1,9 @@
 package org.bank.system.ui;
 
+import org.bank.system.util.DateUtils;
 import org.bank.system.util.ValidationUtil;
 
 import java.io.IOException;
-import java.time.LocalDate;
-import java.time.format.DateTimeFormatter;
 import java.util.Objects;
 
 import static org.bank.system.config.ApplicationContext.LOGGED_IN_EMPLOYEE;
@@ -18,11 +17,6 @@ public abstract class BaseMenu {
         printSessionInfo();
 
         System.out.println("=".repeat(TOTAL_WIDTH));
-
-//        int padding = (TOTAL_WIDTH - title.length()) / 2;
-//        String format = "%" + (padding + title.length()) + "s%n";
-//
-//        System.out.printf(format, title);
 
         printCenteredMessage(title);
 
@@ -99,7 +93,7 @@ public abstract class BaseMenu {
 
     protected void printSessionInfo() {
         String employeeName = Objects.requireNonNullElse(LOGGED_IN_EMPLOYEE.getEmployeeName(), "");
-        String formattedDate = LocalDate.now().format(DateTimeFormatter.ofPattern("dd/MM/yyyy"));
+        String formattedDate = DateUtils.getCurrentDate();
 
         System.out.printf("User: %-20s Date: %s%n", employeeName, formattedDate);
     }

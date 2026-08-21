@@ -1,0 +1,3 @@
+21/08/2026 - 03:42:39 Employee{employeeName='admin', password='admin', permissions=-1}
+21/08/2026 - 03:53:32 Employee{employeeName='X67', password='x67', permissions=0}
+21/08/2026 - 03:53:45 Employee{employeeName='no_per', password='no', permissions=0}

@@ -1,6 +1,7 @@
 package org.bank.system.security;
 
 import org.bank.system.config.ApplicationContext;
+import org.bank.system.logger.LoginLogger;
 import org.bank.system.model.Employee;
 import org.bank.system.service.EmployeeService;
 
@@ -21,6 +22,7 @@ public class Authentication {
 
         if (employeeExist) {
             ApplicationContext.LOGGED_IN_EMPLOYEE = optionalEmployee.get();
+            LoginLogger.recordLogin();
         }
 
         return employeeExist;
