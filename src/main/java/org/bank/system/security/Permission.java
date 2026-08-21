@@ -8,7 +8,8 @@ public enum Permission {
     UPDATE_CLIENT(8, "Update Client"),
     FIND_CLIENT(16, "Find Client"),
     TRANSACTIONS(32, "Transactions"),
-    MANAGE_USERS(64, "Manage Users");
+    MANAGE_USERS(64, "Manage Users"),
+    LOGIN_REGISTER(128, "Login Register");
 
     private final int value;
     private final String displayName;

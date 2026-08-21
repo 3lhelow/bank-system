@@ -1,5 +1,6 @@
 package org.bank.system.ui;
 
+import org.bank.system.logger.LoginLogger;
 import org.bank.system.model.Client;
 import org.bank.system.security.Permission;
 import org.bank.system.service.ClientService;
@@ -23,7 +24,8 @@ public class ClientMenuUI extends BaseMenu {
                 "[5] Find Client.",
                 "[6] Transactions.",
                 "[7] Manage Employees.",
-                "[8] Logout."
+                "[8] Login Register.",
+                "[9] Logout."
         };
 
         printMenuItems(items);
@@ -123,13 +125,18 @@ public class ClientMenuUI extends BaseMenu {
         );
     }
 
+    private void handelLoggerScreen() {
+        printSessionInfo();
+        LoggerTablePrinter.print(LoginLogger.getRecordDate());
+    }
+
     public void start() {
         while (true) {
             clearScreen();
             printMenuHeader("Main Menu Screen");
             showMainMenu();
 
-            int choice = readMenuChoice("What would you like to do? [1-8]: ", 1, 8);
+            int choice = readMenuChoice("What would you like to do? [1-9]: ", 1, 9);
 
             switch (choice) {
                 case 1:
@@ -176,6 +183,12 @@ public class ClientMenuUI extends BaseMenu {
                     break;
 
                 case 8:
+                    clearScreen();
+                    executeWithPermission(Permission.LOGIN_REGISTER,
+                            this::handelLoggerScreen);
+                    break;
+
+                case 9:
                     System.out.println("\nThank you for using our Bank System. Goodbye!");
                     pauseScreen("login screen");
                     return;
