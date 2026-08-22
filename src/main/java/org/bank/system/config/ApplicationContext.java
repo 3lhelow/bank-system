@@ -14,7 +14,9 @@ public final class ApplicationContext {
 
     public static final String EMPLOYEE_DATA = "employee_data.txt";
 
-    public static final String LOGGER_FILE = "logger_file.txt";
+    public static final String LOGIN_LOGGER = "login_logger.txt";
+
+    public static final String TRANSFER_LOGGER = "transfer_logger.txt";
 
     public static final Scanner SCANNER = new Scanner(System.in);
 

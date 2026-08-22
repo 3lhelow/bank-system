@@ -100,7 +100,7 @@ public class ClientService implements CRUD<Client, String> {
         return true;
     }
 
-    private boolean existsById(String accountNumber) {
+    public boolean existsById(String accountNumber) {
         return findById(accountNumber).isPresent();
     }
 

@@ -1,6 +1,6 @@
 package org.bank.system.ui;
 
-import org.bank.system.logger.LoginLogger;
+import org.bank.system.logger.Logger;
 import org.bank.system.model.Client;
 import org.bank.system.security.Permission;
 import org.bank.system.service.ClientService;
@@ -127,7 +127,7 @@ public class ClientMenuUI extends BaseMenu {
 
     private void handelLoggerScreen() {
         printSessionInfo();
-        LoggerTablePrinter.print(LoginLogger.getRecordDate());
+        LoggerTablePrinter.printLoginLogs(Logger.getRecordData(LOGIN_LOGGER, Logger.LOGIN_REGEX));
     }
 
     public void start() {
@@ -184,8 +184,7 @@ public class ClientMenuUI extends BaseMenu {
 
                 case 8:
                     clearScreen();
-                    executeWithPermission(Permission.LOGIN_REGISTER,
-                            this::handelLoggerScreen);
+                    executeWithPermission(Permission.LOGIN_REGISTER, this::handelLoggerScreen);
                     break;
 
                 case 9:

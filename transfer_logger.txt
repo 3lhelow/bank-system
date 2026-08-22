@@ -1,0 +1,14 @@
+Date   : 22/08/2026 - 20:42:21#//#
+Amount : 9.76930550930023E14#//#
+From   : Client{accountNumber='A150', pinCode=150, name='Mohamed Elhelow', phone='01285154842', accountBalance=9.76930550930023E14}#//#
+To     : Client{accountNumber='A152', pinCode=151, name='Ziad Elhelow  ', phone='01111111111', accountBalance=7.0}#//#
+Admin  : Employee{employeeName='admin', password='admin', permissions=-1}#//#
+
+
+Date   : 22/08/2026 - 20:50:13#//#
+Amount : 1000.0#//#
+From   : Client{accountNumber='C30', pinCode=40, name='add new client', phone='01111111111', accountBalance=2000.0}#//#
+To     : Client{accountNumber='V8', pinCode=66, name='Test add new Client again', phone='01111111111', accountBalance=3001.0}#//#
+Admin  : Employee{employeeName='test_admin', password='pass', permissions=-1}#//#
+
+

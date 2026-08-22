@@ -1,10 +1,13 @@
 package org.bank.system.ui;
 
+import org.bank.system.config.ApplicationContext;
+import org.bank.system.logger.Logger;
 import org.bank.system.model.Client;
 import org.bank.system.service.ClientService;
 import org.bank.system.service.TransactionType;
 import org.bank.system.service.TransactionsService;
 import org.bank.system.util.ClientMapper;
+import org.bank.system.util.ValidationUtil;
 
 import java.util.List;
 
@@ -20,7 +23,9 @@ public class TransactionsMenu extends BaseMenu {
                 "[1] Deposit.",
                 "[2] Withdraw.",
                 "[3] Total Balance.",
-                "[4] Main Menu."
+                "[4] Transfer",
+                "[5] Transfer Log",
+                "[6] Main Menu."
         };
 
         printMenuItems(items);
@@ -31,7 +36,7 @@ public class TransactionsMenu extends BaseMenu {
             showScreenHeader("Transactions Menu Screen");
             showTransactionsMenu();
 
-            int choice = readMenuChoice("What would you like to do? [1-4]: ", 1, 4);
+            int choice = readMenuChoice("What would you like to do? [1-6]: ", 1, 6);
 
             switch (choice) {
                 case 1:
@@ -50,6 +55,15 @@ public class TransactionsMenu extends BaseMenu {
                     break;
 
                 case 4:
+                    showScreenHeader("Transfer Screen");
+                    processTransfer();
+                    break;
+
+                case 5:
+                    displayTransferLogsScreen();
+                    break;
+
+                case 6:
                     return;
             }
 
@@ -130,6 +144,57 @@ public class TransactionsMenu extends BaseMenu {
         System.out.printf(
                 "%70s %,.2f%n",
                 " ", totalBalances
+        );
+    }
+
+    private void processTransfer() {
+        String from = getValidAccount("Account Number To Transfer from: ", "Sender Client Card");
+        if (from == null) return;
+
+        String to = getValidAccount("Account Number To Transfer to: ", "Receiver Client Card");
+        if (to == null) return;
+
+        double amount = CONSOLE_INPUT.readDouble("Transfer Amount: ");
+
+        String message = "Are you sure you want to perform this operation (y/n)? ";
+        boolean confirmation = ValidationUtil.getYesNoConfirmation(message);
+
+        if (confirmation) {
+            try {
+                TRANSACTIONS_SERVICE.transfer(from, to, amount);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+        } else {
+            System.out.println("\nOperation canceled successfully.");
+        }
+    }
+
+    private String getValidAccount(String inputMessage, String cardHeader) {
+        String accountNumber = CONSOLE_INPUT.readString(inputMessage);
+
+        if (!CLIENT_SERVICE.existsById(accountNumber)) {
+            System.out.println("Account not found.");
+            return null;
+        }
+
+        printClientCard(cardHeader, accountNumber);
+        return accountNumber;
+    }
+
+    private void printClientCard(String headerTitle, String accountNumber) {
+        System.out.println("\n" + headerTitle + ":");
+
+        System.out.println("-".repeat(30));
+        displayClientInfo(accountNumber);
+        System.out.println("-".repeat(30) + "\n");
+    }
+
+    private void displayTransferLogsScreen() {
+        clearScreen();
+        printSessionInfo();
+        LoggerTablePrinter.printTransferLogs(
+                Logger.getRecordData(TRANSFER_LOGGER, Logger.TRANSFER_REGEX)
         );
     }
 
