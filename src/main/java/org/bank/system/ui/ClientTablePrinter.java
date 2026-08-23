@@ -8,8 +8,8 @@ public class ClientTablePrinter {
 
     private static final TablePrinter<Client> PRINTER = new TablePrinter<>(
             "Client List",
-            new String[]{"Id", "Account Number", "Pin Code", "Client Name", "Phone", "Balance"},
-            new int[]{5, 20, 10, 35, 20, 15},
+            new String[]{"#", "Account Number", "Pin Code", "Client Name", "Phone", "Balance"},
+            new int[]{5, 20, 10, 35, 20, 25},
             (client, id) -> new String[]{
                     String.valueOf(id),
                     client.accountNumber,

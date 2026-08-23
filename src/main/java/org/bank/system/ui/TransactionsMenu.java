@@ -113,7 +113,7 @@ public class TransactionsMenu extends BaseMenu {
         System.out.printf("%-89s%n", "-".repeat(88));
 
         System.out.printf(
-                "| %-5s | %-20s | %-35s | %-15s |%n",
+                "| %-5s | %-20s | %-35s | %-25s |%n",
                 "Id",
                 "Account Number",
                 "Client Name",

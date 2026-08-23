@@ -1,6 +1,7 @@
 package org.bank.system.service;
 
 import org.bank.system.model.Employee;
+import org.bank.system.security.PasswordEncryptionUtils;
 import org.bank.system.security.Permission;
 import org.bank.system.util.EmployeeMapper;
 
@@ -28,9 +29,17 @@ public class EmployeeService implements CRUD<Employee, String> {
             throw new IllegalArgumentException("Employee with Id '" + employee.getId() + "' already exists.");
         }
 
+        encryptEmployeePassword(employee);
+
         FILE_HANDLING.writeToFile(EMPLOYEE_DATA, EmployeeMapper.toLine(employee));
 
         return employee;
+    }
+
+    private static void encryptEmployeePassword(Employee employee) {
+        String employeePassword = employee.getPassword();
+        String passwordEncrypted = PasswordEncryptionUtils.encryption(employeePassword);
+        employee.setPassword(passwordEncrypted);
     }
 
     @Override
@@ -84,6 +93,8 @@ public class EmployeeService implements CRUD<Employee, String> {
 
         Employee updatedEmployee = prepareEmployeeWithPermissions(id, employee);
 
+        encryptEmployeePassword(updatedEmployee);
+
         employeeRecords.set(targetIndex, EmployeeMapper.toLine(updatedEmployee));
         saveEmployeeRecords(employeeRecords);
 
@@ -124,7 +135,7 @@ public class EmployeeService implements CRUD<Employee, String> {
         return true;
     }
 
-    private boolean isAdmin(String id) {
+    public boolean isAdmin(String id) {
         return ADMIN_ID.equals(id);
     }
 

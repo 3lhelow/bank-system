@@ -12,3 +12,10 @@ To     : Client{accountNumber='V8', pinCode=66, name='Test add new Client again'
 Admin  : Employee{employeeName='test_admin', password='pass', permissions=-1}#//#
 
 
+Date   : 23/08/2026 - 20:19:33#//#
+Amount : 5.093003E7#//#
+From   : Client{accountNumber='A152', pinCode=151, name='Ziad Elhelow  ', phone='01111111111', accountBalance=9.7693055093003E14}#//#
+To     : Client{accountNumber='A150', pinCode=150, name='Mohamed Elhelow', phone='01285154842', accountBalance=0.0}#//#
+Admin  : Employee{employeeName='admin', password='ENC:cfokp', permissions=-1}#//#
+
+

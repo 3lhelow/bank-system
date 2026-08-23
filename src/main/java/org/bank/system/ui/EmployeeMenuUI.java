@@ -130,6 +130,9 @@ public class EmployeeMenuUI extends BaseMenu {
             employee.setPermissions(Permission.getAllPermissions());
             return;
         }
+
+        employee.setPermissions(0);
+
         System.out.println("\nDo you want to give access to:\n");
         askAndAddPermission(employee, Permission.SHOW_CLIENT_LIST, "Show Client List? (y/n): ");
         askAndAddPermission(employee, Permission.ADD_NEW_CLIENT, "Add New Client? (y/n): ");
@@ -147,7 +150,7 @@ public class EmployeeMenuUI extends BaseMenu {
     }
 
     private void updatePassword(Employee employee) {
-        String message = "Enter new password (press Enter to keep current password): ";
+        String message = "Enter new password: ";
         String newPassword = CONSOLE_INPUT.readString(message);
 
         if (!newPassword.isBlank()) {

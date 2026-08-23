@@ -18,7 +18,7 @@ public class Authentication {
         Optional<Employee> optionalEmployee = employeeService.findById(id);
 
         Boolean employeeExist = optionalEmployee
-                .map(emp -> emp.getPassword().equals(password))
+                .map(emp -> PasswordEncryptionUtils.decrypt(emp.getPassword()).equals(password))
                 .orElse(false);
 
         if (employeeExist) {
