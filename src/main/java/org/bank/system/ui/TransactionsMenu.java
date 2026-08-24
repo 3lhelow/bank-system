@@ -1,6 +1,5 @@
 package org.bank.system.ui;
 
-import org.bank.system.config.ApplicationContext;
 import org.bank.system.logger.Logger;
 import org.bank.system.model.Client;
 import org.bank.system.service.ClientService;

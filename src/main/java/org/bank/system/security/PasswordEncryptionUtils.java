@@ -5,13 +5,16 @@ public class PasswordEncryptionUtils {
     private static final int ENCRYPTION_KEY = 2;
     private static final String PREFIX = "ENC:";
 
+    public PasswordEncryptionUtils() {
+    }
+
     public static String encryption(String password) {
         if (password == null || password.isBlank()) return password;
 
         if (password.startsWith(PREFIX)) {
             return password;
         }
-        
+
         StringBuilder result = new StringBuilder(PREFIX);
 
         for (int i = 0; i < password.length(); i++) {
