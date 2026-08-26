@@ -9,15 +9,40 @@ import static org.bank.system.config.ApplicationContext.SCANNER;
 
 public class ConsoleInput {
 
-    public String readString(String message) {
+    public String readRequiredString(String message) {
         String input;
 
         do {
             System.out.print(message);
-            input = SCANNER.nextLine();
-        } while (input.trim().isEmpty());
+            input = SCANNER.nextLine().trim();
+        } while (input.isEmpty());
 
-        return input.trim();
+        return input;
+    }
+
+    public String readOptionalString(String message) {
+        System.out.print(message);
+        return SCANNER.nextLine().trim();
+    }
+
+    public String readPassword(String message) {
+        System.out.print(message);
+        char[] password = System.console().readPassword();
+        return new String(password).trim();
+    }
+
+    public String readRequiredPassword(String message) {
+        String password;
+
+        do {
+            password = readPassword(message);
+
+            if (password.isBlank()) {
+                System.out.println("Password cannot be empty, try again");
+            }
+        } while (password.isBlank());
+
+        return password;
     }
 
     private <T extends Number> T readNumber(String message, Function<String, T> parser) {
@@ -47,7 +72,7 @@ public class ConsoleInput {
 
     private String readPhoneNumber(String message) {
         while (true) {
-            String phoneNumber = readString(message);
+            String phoneNumber = readRequiredString(message);
 
             if (ValidationUtil.validatePhoneNumber(phoneNumber)) {
                 return phoneNumber;
@@ -67,10 +92,10 @@ public class ConsoleInput {
 
         client.accountNumber = (existingAccountNumber != null)
                 ? existingAccountNumber
-                : readString("Enter Account Number: ");
+                : readRequiredString("Enter Account Number: ");
 
         client.pinCode = readInt("Enter Pin Code: ");
-        client.name = readString("Enter Your Name: ");
+        client.name = readRequiredString("Enter Your Name: ");
         client.phone = readPhoneNumber("Enter Your Phone with 11 digits: ");
         client.accountBalance = readDouble("Enter Your Account Balance: ");
 

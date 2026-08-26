@@ -66,8 +66,7 @@ public class TransactionsMenu extends BaseMenu {
                     return;
             }
 
-            System.out.print("\nPress Enter to return to Transactions Menu...");
-            SCANNER.nextLine();
+            pauseScreen("Transactions Menu");
         }
     }
 
@@ -77,7 +76,7 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     private void processTransaction(TransactionType type) {
-        String accountNumber = CONSOLE_INPUT.readString("Enter Account Number: ");
+        String accountNumber = CONSOLE_INPUT.readRequiredString("Enter Account Number: ");
 
         if (!displayClientInfo(accountNumber)) {
             return;
@@ -170,7 +169,7 @@ public class TransactionsMenu extends BaseMenu {
     }
 
     private String getValidAccount(String inputMessage, String cardHeader) {
-        String accountNumber = CONSOLE_INPUT.readString(inputMessage);
+        String accountNumber = CONSOLE_INPUT.readRequiredString(inputMessage);
 
         if (!CLIENT_SERVICE.existsById(accountNumber)) {
             System.out.println("Account not found.");

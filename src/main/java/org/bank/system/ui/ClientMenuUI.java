@@ -63,7 +63,7 @@ public class ClientMenuUI extends BaseMenu {
     }
 
     private void handleDeleteClient() {
-        String accountNumber = CONSOLE_INPUT.readString("Which account number do you want to delete? ");
+        String accountNumber = CONSOLE_INPUT.readRequiredString("Which account number do you want to delete? ");
 
         Optional<Client> clientOpt = CLIENT_SERVICE.findById(accountNumber);
 
@@ -85,7 +85,7 @@ public class ClientMenuUI extends BaseMenu {
     }
 
     private void handleUpdateClient() {
-        String accountNumber = CONSOLE_INPUT.readString("Which account number do you want to update? ");
+        String accountNumber = CONSOLE_INPUT.readRequiredString("Which account number do you want to update? ");
 
         Optional<Client> clientOpt = CLIENT_SERVICE.findById(accountNumber);
 
@@ -116,7 +116,7 @@ public class ClientMenuUI extends BaseMenu {
     private void handleFindClient() {
         printMenuHeader("Find Client");
 
-        String clientToFind = CONSOLE_INPUT.readString("What account number are you looking for? ");
+        String clientToFind = CONSOLE_INPUT.readRequiredString("What account number are you looking for? ");
         Optional<Client> client = CLIENT_SERVICE.findById(clientToFind);
 
         client.ifPresentOrElse(
@@ -195,11 +195,6 @@ public class ClientMenuUI extends BaseMenu {
 
             pauseScreen("Main Menu");
         }
-    }
-
-    private void pauseScreen(String destination) {
-        System.out.print("\nPress Enter to return to " + destination + " ...");
-        SCANNER.nextLine();
     }
 
 }

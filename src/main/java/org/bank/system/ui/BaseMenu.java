@@ -98,4 +98,9 @@ public abstract class BaseMenu {
         System.out.printf("User: %-20s Date: %s%n", employeeName, formattedDate);
     }
 
+    protected void pauseScreen(String destination) {
+        System.out.print("\nPress Enter to return to " + destination + " ...");
+        SCANNER.nextLine();
+    }
+
 }

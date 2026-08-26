@@ -2,7 +2,7 @@ package org.bank.system.ui;
 
 import org.bank.system.security.Authentication;
 
-import static org.bank.system.config.ApplicationContext.SCANNER;
+import static org.bank.system.config.ApplicationContext.CONSOLE_INPUT;
 
 public class LoginUI extends BaseMenu {
 
@@ -16,8 +16,8 @@ public class LoginUI extends BaseMenu {
         printMenuHeader("Login Screen");
 
         do {
-            String employeeId = readEmployeeId();
-            String employeePassword = readPassword();
+            String employeeId = CONSOLE_INPUT.readOptionalString("Enter ID: ");
+            String employeePassword = CONSOLE_INPUT.readPassword("Enter Password: ");
 
             if (AUTH.validateCredentials(employeeId, employeePassword)) {
                 return;
@@ -36,17 +36,6 @@ public class LoginUI extends BaseMenu {
         } while (attemptsCount < maxAttempts);
 
         System.exit(0);
-    }
-
-    private String readEmployeeId() {
-        System.out.print("Enter ID: ");
-        return SCANNER.nextLine().trim();
-    }
-
-    private String readPassword() {
-        System.out.print("Enter Password: ");
-        char[] password = System.console().readPassword();
-        return new String(password);
     }
 
 }

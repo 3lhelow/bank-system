@@ -8,7 +8,6 @@ import org.bank.system.util.ValidationUtil;
 import java.util.Optional;
 
 import static org.bank.system.config.ApplicationContext.CONSOLE_INPUT;
-import static org.bank.system.config.ApplicationContext.SCANNER;
 
 public class EmployeeMenuUI extends BaseMenu {
 
@@ -38,8 +37,8 @@ public class EmployeeMenuUI extends BaseMenu {
 
         Employee employee = new Employee();
 
-        String username = CONSOLE_INPUT.readString("Username: ");
-        String password = CONSOLE_INPUT.readString("Password: ");
+        String username = CONSOLE_INPUT.readRequiredString("Username: ");
+        String password = CONSOLE_INPUT.readRequiredPassword("Password: ");
 
         employee.setEmployeeName(username);
         employee.setPassword(password);
@@ -64,7 +63,7 @@ public class EmployeeMenuUI extends BaseMenu {
     private void handleDeleteEmployee() {
         printMenuHeader("Delete Employee Screen");
 
-        String id = CONSOLE_INPUT.readString("Which employee id do you want to delete? ");
+        String id = CONSOLE_INPUT.readRequiredString("Which employee id do you want to delete? ");
 
         Optional<Employee> findEmployeeOptional = EMPLOYEE_SERVICE.findById(id);
 
@@ -89,7 +88,7 @@ public class EmployeeMenuUI extends BaseMenu {
     private void handleUpdateEmployee() {
         printMenuHeader("Update Employee Screen");
 
-        String id = CONSOLE_INPUT.readString("Enter Employee ID: ");
+        String id = CONSOLE_INPUT.readRequiredString("Enter Employee ID: ");
 
         Optional<Employee> employeeOptional = EMPLOYEE_SERVICE.findById(id);
 
@@ -116,7 +115,7 @@ public class EmployeeMenuUI extends BaseMenu {
     private void handleFindEmployee() {
         printMenuHeader("Find Employee Screen");
 
-        String employeeToFind = CONSOLE_INPUT.readString("What employee id are you looking for? ");
+        String employeeToFind = CONSOLE_INPUT.readRequiredString("What employee id are you looking for? ");
         Optional<Employee> employee = EMPLOYEE_SERVICE.findById(employeeToFind);
 
         employee.ifPresentOrElse(
@@ -150,8 +149,8 @@ public class EmployeeMenuUI extends BaseMenu {
     }
 
     private void updatePassword(Employee employee) {
-        String message = "Enter new password: ";
-        String newPassword = CONSOLE_INPUT.readString(message);
+        String message = "Enter new password (Optional): ";
+        String newPassword = CONSOLE_INPUT.readPassword(message);
 
         if (!newPassword.isBlank()) {
             employee.setPassword(newPassword);
@@ -196,8 +195,7 @@ public class EmployeeMenuUI extends BaseMenu {
                     return;
             }
 
-            System.out.print("\nPress Enter to return to Manage Employees Screen...");
-            SCANNER.nextLine();
+            pauseScreen("Manage Employees Screen");
         }
     }
 }
